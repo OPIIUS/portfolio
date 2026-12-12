@@ -241,8 +241,30 @@ footer{margin:12px;border-radius:var(--r);background:var(--paper);box-shadow:var
   .js .st,.js .rv{opacity:1;transform:none;filter:none}
   html{scroll-behavior:auto}
 }
+
+/* seasonal skin: the site itself changes with the year, set by the date */
+html[data-season="winter"]{--bg:#e9eef3;--paper:#f2f6f9;--line:rgba(16,40,66,.09);--ink:#0d1116;--ink2:#39434d;--dim:#69747f;--faint:#b5bfc9;--sh:0 1px 2px rgba(16,40,66,.05),0 10px 30px -12px rgba(16,40,66,.16);--sh2:0 2px 6px rgba(16,40,66,.07),0 30px 60px -20px rgba(16,40,66,.3)}
+html[data-season="spring"]{--bg:#eaeee9;--paper:#f3f6f2;--line:rgba(20,45,30,.08)}
+html[data-season="summer"]{--bg:#efede7;--paper:#f7f4ee;--line:rgba(60,45,10,.08)}
+html[data-season="autumn"]{--bg:#efeae5;--paper:#f7f2ed;--line:rgba(60,35,15,.08)}
+
+/* winter: frost, cool light, snow inside the hero */
+html[data-season="winter"] .hero{background:radial-gradient(120% 90% at 18% 15%,#fdfeff 0,#e9f1f7 45%,#d2dfea 100%)}
+html[data-season="winter"] .cta{background:radial-gradient(100% 90% at 10% 10%,#fdfeff 0,#e9f1f7 45%,#d5e1eb 100%)}
+html[data-season="winter"] .hero .ghost{border-color:#fff;opacity:1;filter:blur(50px)}
+html[data-season="winter"] .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(90% 60% at 50% -10%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)}
+html[data-season="winter"] .tag,
+html[data-season="winter"] .how li,
+html[data-season="winter"] .nav{background:rgba(255,255,255,.82)}
+html[data-season="winter"] .word{background:linear-gradient(180deg,#bfd2e0 10%,rgba(233,238,243,0) 95%);-webkit-background-clip:text;background-clip:text}
+html[data-season="winter"] .pill{box-shadow:inset 0 2px 6px rgba(255,255,255,.45),inset 0 -6px 14px rgba(0,0,0,.25),0 14px 30px -10px rgba(224,42,12,.5)}
+/* snow */
+.snow{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;top:-16px;border-radius:50%;background:linear-gradient(#fff,#e6f0f9);box-shadow:0 0 6px rgba(255,255,255,.9),0 0 12px rgba(126,166,201,.55);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--x,0px),calc(100% + 140px),0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
 </style>
-<link rel="stylesheet" href="/assets/living-website.css">
 </head>
 <body>
 <!-- shared gradients for the glossy ring art -->
@@ -317,33 +339,6 @@ footer{margin:12px;border-radius:var(--r);background:var(--paper);box-shadow:var
     </div>
   </div>
 </section>
-
-<section class="sec" id="living"><div class="wrap">
-  <span class="lbl rv">Living Websites</span>
-  <h2 class="h2 rv">Your Website Should Never<br><span class="f">Feel Out of Season.</span></h2>
-  <p class="rv" style="max-width:62ch;color:var(--ink2)">Your business changes through the year. Your website should too. A Living Website updates its look to match the season, so it stays fresh without a redesign. Here is a sample client website.</p>
-
-  <div class="lw-demo rv" id="livingDemo" data-theme="winter">
-    <div class="lw-browser">
-      <div class="lw-bar"><span class="lw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lw-url">maison-noir.example</span></div>
-      <div class="lw-banner" hidden></div>
-      <div class="lw-hero">
-        <span class="lw-kicker" id="lwKicker">Winter at Maison Noir</span>
-        <h3 id="lwHeadline">Calm, cool and elegantly restored.</h3>
-        <p id="lwSub">Repair, shine and care for hair dried by winter air.</p>
-        <button class="lw-cta" type="button">Book an appointment</button>
-        <button class="lw-cta ghost" type="button">See services</button>
-      </div>
-      <div class="lw-cards">
-        <div class="lw-card"><b><span class="lw-accent-dot"></span>Colour studio</b><span id="lwCard1">Shine-restoring gloss for dull hair.</span></div>
-        <div class="lw-card"><b><span class="lw-accent-dot"></span>Cut &amp; finish</b><span id="lwCard2">Structured cuts that keep shape.</span></div>
-        <div class="lw-card"><b><span class="lw-accent-dot"></span>Care rituals</b><span id="lwCard3">Repair and moisture rituals.</span></div>
-      </div>
-    </div>
-  </div>
-
-  <p class="rv" style="margin-top:14px"><a class="btn red" href="#book">Get Your Living Website <span class="ar" aria-hidden="true">→</span></a></p>
-</div></section>
 
 <section class="sec" id="gallery"><div class="wrap">
   <div class="sec-h"><div><span class="lbl rv">Gallery</span><h2 class="h2 rv">Our work,<br><span class="f">live and working.</span></h2></div>
@@ -450,7 +445,44 @@ footer{margin:12px;border-radius:var(--r);background:var(--paper);box-shadow:var
   if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})}).catch(function(){});
 })();
 </script>
-<script src="/assets/living-website.js?v=3"></script>
-<script src="/assets/living-demo.js?v=3"></script>
+<script>
+/* The site takes its look from the season of the year (India time). */
+(function () {
+  var md;
+  try {
+    var p = new Intl.DateTimeFormat("en-US", { month: "2-digit", day: "2-digit", timeZone: "Asia/Kolkata" }).formatToParts(new Date());
+    var mm = "", dd = "";
+    p.forEach(function (x) { if (x.type === "month") mm = x.value; if (x.type === "day") dd = x.value; });
+    md = mm + "-" + dd;
+    if (md.length < 5) throw 0;
+  } catch (e) {
+    var z = function (n) { return (n < 10 ? "0" : "") + n; };
+    md = z(new Date().getMonth() + 1) + "-" + z(new Date().getDate());
+  }
+  var m = parseInt(md.slice(0, 2), 10);
+  var season = (m === 12 || m <= 2) ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn";
+  document.documentElement.setAttribute("data-season", season);
+  if (season !== "winter") return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var hero = document.querySelector(".hero");
+  if (!hero) return;
+  var layer = document.createElement("div");
+  layer.className = "snow";
+  layer.setAttribute("aria-hidden", "true");
+  for (var i = 0; i < 42; i++) {
+    var f = document.createElement("i");
+    var size = (Math.random() * 5 + 2).toFixed(1);
+    f.style.cssText = "left:" + (Math.random() * 100).toFixed(2) + "%" +
+      ";width:" + size + "px;height:" + size + "px" +
+      ";--t:" + (10 + Math.random() * 12).toFixed(1) + "s" +
+      ";--x:" + (Math.random() * 70 - 35).toFixed(0) + "px" +
+      ";animation-duration:" + (10 + Math.random() * 12).toFixed(1) + "s" +
+      ";animation-delay:-" + (Math.random() * 20).toFixed(1) + "s" +
+      ";opacity:" + (0.35 + Math.random() * 0.5).toFixed(2);
+    layer.appendChild(f);
+  }
+  hero.appendChild(layer);
+})();
+</script>
 </body>
 </html>
