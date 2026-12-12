@@ -25,10 +25,6 @@
 .lw-card span{font-size:13.5px;color:var(--lw-dim)}
 .lw-accent-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lw-accent);margin-right:6px;transition:background .8s ease}
 .lw-banner{padding:10px 16px;text-align:center;font-size:13.5px;font-weight:600;color:#fff;background:var(--lw-accent);transition:background .8s ease}
-.lw-controls{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
-.lw-btns button{border:1px solid rgba(0,0,0,.14);background:#fff;color:#0e0e10;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;font-family:inherit;transition:background .2s,color .2s,border-color .2s}
-.lw-btns button[aria-pressed="true"]{background:#0e0e10;color:#fff;border-color:#0e0e10}
-.lw-btns button:focus-visible{outline:3px solid #111;outline-offset:2px}
 .lw-note{font-size:14px;color:#4a4a50;max-width:62ch}
 .lw-note b{color:#0e0e10}
 @media(max-width:640px){.lw-cards{grid-template-columns:1fr}.lw-hero{padding:36px 16px 28px}}
