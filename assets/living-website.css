@@ -1,0 +1,35 @@
+/* OPIIUS Living Websites — Seasonal Design Engine styles
+   Token-driven themes for [data-living-theme]. Fallback = original design. */
+.lw-demo{--lw-bg:#f7f3ec;--lw-surface:#fff;--lw-ink:#17201b;--lw-dim:#5c665f;--lw-accent:#2e7d5b;--lw-accent2:#c9a24b;--lw-line:rgba(23,32,27,.12);--lw-hero-img:none;--lw-hero-tint:rgba(255,255,255,.55);--lw-radius:18px;background:var(--lw-bg);color:var(--lw-ink);transition:background .8s ease,color .8s ease;font-family:Urbanist,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.lw-demo[data-theme="spring"]{--lw-bg:#f2f7ee;--lw-accent:#2e7d5b;--lw-accent2:#7fb069;--lw-hero-tint:rgba(240,249,238,.72)}
+.lw-demo[data-theme="summer"]{--lw-bg:#fff8ec;--lw-accent:#d97706;--lw-accent2:#e0a100;--lw-hero-tint:rgba(255,244,214,.65)}
+.lw-demo[data-theme="autumn"]{--lw-bg:#faf3ec;--lw-accent:#b4551d;--lw-accent2:#8a5a2b;--lw-hero-tint:rgba(250,238,222,.7)}
+.lw-demo[data-theme="winter"]{--lw-bg:#eef3f8;--lw-accent:#2f5d8a;--lw-accent2:#7ea6c9;--lw-hero-tint:rgba(226,238,248,.72)}
+.lw-demo[data-theme="christmas"]{--lw-bg:#fbf7f3;--lw-accent:#9e2b25;--lw-accent2:#b8912f;--lw-hero-tint:rgba(250,243,235,.78)}
+.lw-demo[data-theme="valentines"]{--lw-bg:#fdf3f5;--lw-accent:#c2185b;--lw-accent2:#e91e63;--lw-hero-tint:rgba(253,235,240,.75)}
+.lw-demo[data-theme="newyear"]{--lw-bg:#12100c;--lw-surface:#1d1a15;--lw-ink:#f5ead2;--lw-dim:#c9b891;--lw-accent:#d4af37;--lw-accent2:#f1d27a;--lw-line:rgba(245,234,210,.18);--lw-hero-tint:rgba(18,16,12,.55)}
+.lw-browser{border:1px solid var(--lw-line);border-radius:22px;overflow:hidden;background:var(--lw-surface);box-shadow:0 30px 60px -24px rgba(0,0,0,.28);transition:background .8s ease,border-color .8s ease}
+.lw-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--lw-line);background:var(--lw-surface)}
+.lw-dots{display:flex;gap:6px}.lw-dots i{width:10px;height:10px;border-radius:50%;background:#d8d8dc;display:block}
+.lw-url{flex:1;font-size:12.5px;color:var(--lw-dim);background:var(--lw-bg);border:1px solid var(--lw-line);border-radius:999px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-hero{position:relative;padding:52px 24px 40px;text-align:center;background:var(--lw-hero-tint)}
+.lw-hero h3{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin:0 0 10px;color:var(--lw-ink);transition:color .8s ease}
+.lw-hero p{color:var(--lw-dim);max-width:52ch;margin:0 auto 20px;font-size:15.5px}
+.lw-kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lw-accent);border:1px solid var(--lw-accent);border-radius:999px;padding:4px 12px;margin-bottom:16px;transition:color .8s ease,border-color .8s ease}
+.lw-cta{display:inline-flex;align-items:center;gap:8px;background:var(--lw-accent);color:#fff;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;border:0;transition:background .8s ease,transform .2s ease}
+.lw-cta:hover{transform:translateY(-1px)}
+.lw-cta.ghost{background:transparent;color:var(--lw-ink);border:1px solid var(--lw-line);margin-left:8px}
+.lw-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px}
+.lw-card{border:1px solid var(--lw-line);border-radius:var(--lw-radius);padding:16px;background:var(--lw-surface);transition:border-color .8s ease,background .8s ease}
+.lw-card b{display:block;font-size:15px;margin-bottom:4px;color:var(--lw-ink)}
+.lw-card span{font-size:13.5px;color:var(--lw-dim)}
+.lw-accent-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lw-accent);margin-right:6px;transition:background .8s ease}
+.lw-banner{padding:10px 16px;text-align:center;font-size:13.5px;font-weight:600;color:#fff;background:var(--lw-accent);transition:background .8s ease}
+.lw-controls{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.lw-btns button{border:1px solid rgba(0,0,0,.14);background:#fff;color:#0e0e10;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;font-family:inherit;transition:background .2s,color .2s,border-color .2s}
+.lw-btns button[aria-pressed="true"]{background:#0e0e10;color:#fff;border-color:#0e0e10}
+.lw-btns button:focus-visible{outline:3px solid #111;outline-offset:2px}
+.lw-note{font-size:14px;color:#4a4a50;max-width:62ch}
+.lw-note b{color:#0e0e10}
+@media(max-width:640px){.lw-cards{grid-template-columns:1fr}.lw-hero{padding:36px 16px 28px}}
+@media(prefers-reduced-motion:reduce){.lw-demo,.lw-browser,.lw-hero h3,.lw-kicker,.lw-cta,.lw-banner,.lw-card{transition:none!important}}
