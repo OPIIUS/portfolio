@@ -243,26 +243,27 @@ footer{margin:12px;border-radius:var(--r);background:var(--paper);box-shadow:var
 }
 
 /* seasonal skin: the site itself changes with the year, set by the date */
-html[data-season="winter"]{--bg:#e9eef3;--paper:#f2f6f9;--line:rgba(16,40,66,.09);--ink:#0d1116;--ink2:#39434d;--dim:#69747f;--faint:#b5bfc9;--sh:0 1px 2px rgba(16,40,66,.05),0 10px 30px -12px rgba(16,40,66,.16);--sh2:0 2px 6px rgba(16,40,66,.07),0 30px 60px -20px rgba(16,40,66,.3)}
+html[data-season="winter"]{--bg:#dee7ef;--paper:#e8f0f6;--line:rgba(16,40,66,.11);--ink:#0a1016;--ink2:#333e48;--dim:#63707c;--faint:#a6b4c0;--sh:0 1px 2px rgba(16,40,66,.05),0 10px 30px -12px rgba(16,40,66,.16);--sh2:0 2px 6px rgba(16,40,66,.07),0 30px 60px -20px rgba(16,40,66,.3)}
 html[data-season="spring"]{--bg:#eaeee9;--paper:#f3f6f2;--line:rgba(20,45,30,.08)}
 html[data-season="summer"]{--bg:#efede7;--paper:#f7f4ee;--line:rgba(60,45,10,.08)}
 html[data-season="autumn"]{--bg:#efeae5;--paper:#f7f2ed;--line:rgba(60,35,15,.08)}
 
 /* winter: frost, cool light, snow inside the hero */
-html[data-season="winter"] .hero{background:radial-gradient(120% 90% at 18% 15%,#fdfeff 0,#e9f1f7 45%,#d2dfea 100%)}
-html[data-season="winter"] .cta{background:radial-gradient(100% 90% at 10% 10%,#fdfeff 0,#e9f1f7 45%,#d5e1eb 100%)}
+html[data-season="winter"] .hero{background:radial-gradient(120% 90% at 18% 12%,#ffffff 0,#e2eef8 40%,#bfd4e5 100%)}
+html[data-season="winter"] .cta{background:radial-gradient(100% 90% at 10% 10%,#ffffff 0,#e5f0f9 40%,#c9dbe8 100%)}
 html[data-season="winter"] .hero .ghost{border-color:#fff;opacity:1;filter:blur(50px)}
 html[data-season="winter"] .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(90% 60% at 50% -10%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)}
+html[data-season="winter"] .hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(255,255,255,.92),rgba(255,255,255,0))}
 html[data-season="winter"] .tag,
 html[data-season="winter"] .how li,
 html[data-season="winter"] .nav{background:rgba(255,255,255,.82)}
-html[data-season="winter"] .word{background:linear-gradient(180deg,#bfd2e0 10%,rgba(233,238,243,0) 95%);-webkit-background-clip:text;background-clip:text}
+html[data-season="winter"] .word{background:linear-gradient(180deg,#adc4d6 10%,rgba(222,231,239,0) 95%);-webkit-background-clip:text;background-clip:text}
 html[data-season="winter"] .pill{box-shadow:inset 0 2px 6px rgba(255,255,255,.45),inset 0 -6px 14px rgba(0,0,0,.25),0 14px 30px -10px rgba(224,42,12,.5)}
 /* snow */
-.snow{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
-.snow i{position:absolute;top:-16px;border-radius:50%;background:linear-gradient(#fff,#e6f0f9);box-shadow:0 0 6px rgba(255,255,255,.9),0 0 12px rgba(126,166,201,.55);animation:fall linear infinite}
-@keyframes fall{to{transform:translate3d(var(--x,0px),calc(100% + 140px),0)}}
+.snow{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;top:-22px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.95),0 0 14px rgba(120,162,199,.7);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--x,0px),112vh,0)}}
 @media (prefers-reduced-motion:reduce){.snow{display:none}}
 </style>
 </head>
@@ -463,24 +464,22 @@ html[data-season="winter"] .pill{box-shadow:inset 0 2px 6px rgba(255,255,255,.45
   document.documentElement.setAttribute("data-season", season);
   if (season !== "winter") return;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var hero = document.querySelector(".hero");
-  if (!hero) return;
   var layer = document.createElement("div");
   layer.className = "snow";
   layer.setAttribute("aria-hidden", "true");
-  for (var i = 0; i < 42; i++) {
+  for (var i = 0; i < 70; i++) {
     var f = document.createElement("i");
-    var size = (Math.random() * 5 + 2).toFixed(1);
+    var size = (Math.random() * 6 + 2).toFixed(1);
     f.style.cssText = "left:" + (Math.random() * 100).toFixed(2) + "%" +
       ";width:" + size + "px;height:" + size + "px" +
       ";--t:" + (10 + Math.random() * 12).toFixed(1) + "s" +
       ";--x:" + (Math.random() * 70 - 35).toFixed(0) + "px" +
       ";animation-duration:" + (10 + Math.random() * 12).toFixed(1) + "s" +
       ";animation-delay:-" + (Math.random() * 20).toFixed(1) + "s" +
-      ";opacity:" + (0.35 + Math.random() * 0.5).toFixed(2);
+      ";opacity:" + (0.45 + Math.random() * 0.5).toFixed(2);
     layer.appendChild(f);
   }
-  hero.appendChild(layer);
+  document.body.appendChild(layer);
 })();
 </script>
 </body>
