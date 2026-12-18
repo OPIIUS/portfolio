@@ -1,5 +1,5 @@
 /**
- * OPIIUS request log: Google Apps Script web app (version 4).
+ * OPIIUS request log: Google Apps Script web app (version 5).
  *
  * Paste this whole file into Extensions > Apps Script of your OPIIUS Google Sheet (see DASHBOARD-SETUP.md).
  * - opiius.online POSTs one row per enquiry, with the customer's name and WhatsApp number.
@@ -33,17 +33,29 @@ const WA_LANG = "en";
 const TELEGRAM_TOKEN = "";
 const TELEGRAM_CHAT = "";
 
-const VERSION = 4;
+const VERSION = 5;
 const SHEET = "Bookings";
+const SHEET_EV = "Events";
+const HEAD_EV = ["Received", "Event", "Page", "Source", "Label"];
 const HEAD = ["Received", "Ref", "Type", "Agency ID", "Agency", "Vehicle / trip", "City", "From", "To", "Days",
   "Price/day", "Total", "Pickup", "Budget", "Style", "Device", "Page", "Status", "Note", "Updated", "Customer", "Phone", "Message"];
 const STATUSES = ["New", "Sent to agency", "Confirmed", "Declined", "Completed", "Cancelled", "No reply"];
+/* page events the website may send (anything else is rejected) */
+const EVENTS = ["page_view", "cta_click", "whatsapp_click", "demo_click", "form_start", "form_submit", "form_submit_ok", "form_submit_fail"];
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET);
   if (!sh) { sh = ss.insertSheet(SHEET); sh.appendRow(HEAD); sh.setFrozenRows(1); }
   else if (sh.getLastColumn() < HEAD.length) sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]);
+  return sh;
+}
+function eventsSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SHEET_EV);
+  if (!sh) { sh = ss.insertSheet(SHEET_EV); sh.appendRow(HEAD_EV); sh.setFrozenRows(1); }
+  /* keep the sheet light: if it grows past 5000 rows, drop the oldest 1000 */
+  if (sh.getLastRow() > 5001) sh.deleteRows(2, 1000);
   return sh;
 }
 function out_(obj) {
@@ -57,6 +69,20 @@ const intl_ = p => (p.length === 10 ? "91" + p : p);
 function doPost(e) {
   let d = {};
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: "bad json" }); }
+  /* page events: counted for conversion measurement, never linked to a person.
+     A light brake: at most 150 events per 30 minutes from one source group. */
+  if (d.type === "event") {
+    const ev = String(d.ev || "");
+    if (EVENTS.indexOf(ev) < 0) return out_({ ok: false, error: "bad event" });
+    const cache = CacheService.getScriptCache(), ck = "e" + s_(d.src || d.page || "", 40);
+    const seenEv = Number(cache.get(ck) || 0);
+    if (seenEv >= 150) return out_({ ok: true, v: VERSION, skipped: true });
+    cache.put(ck, String(seenEv + 1), 1800);
+    const lock = LockService.getScriptLock(); lock.waitLock(10000);
+    try { eventsSheet_().appendRow([new Date(), ev, s_(d.page, 100), s_(d.src, 40), s_(d.label, 80)]); }
+    finally { lock.releaseLock(); }
+    return out_({ ok: true, v: VERSION });
+  }
   if (!/^OP-\d{6}-[A-Z0-9]{3,6}$/.test(d.ref || "")) return out_({ ok: false, error: "bad ref" });
   const phone = digits_(d.phone);
   if (d.phone && (phone.length < 10 || phone.length > 13)) return out_({ ok: false, error: "bad phone" });
@@ -158,6 +184,14 @@ function doGet(e) {
   }
   /* a test alert from the dashboard's Settings */
   if (p.action === "test") { const r = testAlert(); return out_({ ok: true, notified: Object.keys(r).filter(k => r[k] === "sent"), detail: r }); }
+  /* recent page events for insights.html (newest last, max 3000) */
+  if (p.action === "events") {
+    const sh = eventsSheet_(), n = sh.getLastRow() - 1;
+    if (n <= 0) return out_({ ok: true, v: VERSION, head: HEAD_EV, rows: [] });
+    const start = Math.max(2, sh.getLastRow() - 2999);
+    const rows = sh.getRange(start, 1, sh.getLastRow() - start + 1, HEAD_EV.length).getValues();
+    return out_({ ok: true, v: VERSION, head: HEAD_EV, rows: rows.map(r => r.map(v => v instanceof Date ? v.toISOString() : v)) });
+  }
   const n = sh.getLastRow() - 1;
   const rows = n > 0 ? sh.getRange(2, 1, n, HEAD.length).getValues() : [];
   return out_({ ok: true, head: HEAD, rows: rows.map(r => r.map(v => v instanceof Date ? v.toISOString() : v)) });

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /dashboard.html
+Disallow: /leads.html
+Disallow: /insights.html
 Sitemap: https://opiius.online/sitemap.xml

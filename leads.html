@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Prospect tracker · OPIIUS (private)</title>
+<style>
+:root{--bg:#f4f4f2;--card:#fff;--ink:#0e0e10;--dim:#64646b;--line:#e3e3e6;--brand:#0e0e10;--red:#e02a0c;--good:#15803d;--warn:#8a5200}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}
+header{background:var(--brand);color:#fff;padding:14px 16px}
+header .w{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:18px;letter-spacing:.03em}
+header span{opacity:.75;font-size:13px}
+header .r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1240px;margin:0 auto;padding:16px 16px 70px}
+button{font:inherit;font-weight:700;border-radius:10px;padding:9px 13px;border:1px solid #cfcfd4;background:#fff;color:var(--ink);cursor:pointer}
+button.p{background:var(--brand);border-color:var(--brand);color:#fff}
+button.link{border:0;background:none;padding:2px 4px;text-decoration:underline;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+h2{font-size:17px;margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;font-weight:800}
+.kpi span{color:var(--dim);font-size:12.5px}
+.kpi.due b{color:var(--red)}
+label{display:block;font-weight:650;font-size:13px;margin:10px 0 4px}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid #c9c9cf;border-radius:10px;background:#fff;color:inherit;width:100%}
+textarea{min-height:64px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px}
+.grid .full{grid-column:1/-1}
+.filters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 7px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);border-top:0;white-space:nowrap}
+.st{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#eef0f2;white-space:nowrap;display:inline-block}
+.st.Contacted{background:#fff4dc;color:var(--warn)}
+.st.Interested,.st.\"Demo.prepared\",.st.\"Quotation.sent\"{background:#e8effd;color:#1c45a8}
+.st.Won{background:#e2f5e9;color:#116635}
+.st.Lost{background:#fbe9e7;color:var(--red)}
+.muted{color:var(--dim)}
+.small{font-size:12.5px}
+.due-tag{color:var(--red);font-weight:700}
+.ok-tag{color:var(--good);font-weight:700}
+.empty{padding:22px;text-align:center;color:var(--dim)}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.row-actions a{font-weight:700;color:#1c45a8;text-decoration:none}
+.row-actions a:hover{text-decoration:underline}
+dialog{border:0;border-radius:18px;padding:0;width:min(820px,calc(100% - 20px));max-height:92vh;box-shadow:0 30px 70px -20px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,10,14,.5)}
+.dlg{padding:20px}
+.dlg h2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.close{border:0;background:#f0f0f2;border-radius:50%;width:34px;height:34px;padding:0;font-size:18px;line-height:1}
+.hint{font-size:12.5px;color:var(--dim);margin-top:8px}
+@media(max-width:960px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.filters{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w"><b>OPIIUS</b><span>Prospect tracker · private · saved in this browser only</span>
+  <div class="r"><button id="add">+ Add prospect</button><button id="csv">Export CSV</button><button id="impBtn">Import CSV</button><a href="/insights.html" style="align-self:center;font-size:13px;color:#fff">Insights →</a></div></div></header>
+<input type="file" id="imp" accept=".csv,text/csv" hidden>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <section class="card">
+    <div class="filters">
+      <div><label for="q">Search</label><input id="q" placeholder="Business, city, contact, problem"></div>
+      <div><label for="fs">Status</label><select id="fs"></select></div>
+      <div><label for="fi">Industry</label><select id="fi"></select></div>
+      <div><label for="fd">Follow-up</label><select id="fd"><option value="">Any</option><option value="due">Due or overdue</option><option value="week">Next 7 days</option><option value="none">No date set</option></select></div>
+    </div>
+    <p class="hint">Statuses: New prospect → Researched → Contacted → Interested → Demo prepared → Quotation sent → Won / Lost. No scraping, no automatic messages. You type in what you find and who you contact.</p>
+  </section>
+  <section class="card">
+    <h2>Prospects <span class="muted small" id="cnt"></span></h2>
+    <div class="tw"><table id="tbl"></table></div>
+    <div id="empty" class="empty" hidden>No prospects yet. Press <b>+ Add prospect</b> to start, or import a CSV from your outreach files.</div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form class="dlg" id="lf" method="dialog" novalidate>
+    <h2 id="dlgTitle"><span id="dlgHead">Add prospect</span> <button type="button" class="close" id="x" aria-label="Close">×</button></h2>
+    <input type="hidden" id="id">
+    <div class="grid">
+      <div><label for="f_business">Business name *</label><input id="f_business" required></div>
+      <div><label for="f_industry">Industry / segment</label><input id="f_industry" list="industries" placeholder="Car rental, clinic, salon..."><datalist id="industries"><option>Car rental</option><option>Bike rental</option><option>Clinic</option><option>Dental clinic</option><option>Physiotherapy</option><option>Salon</option><option>Coaching institute</option><option>Hotel / guest house</option><option>Other local business</option></datalist></div>
+      <div><label for="f_website">Website</label><input id="f_website" placeholder="https://... or none"></div>
+      <div><label for="f_location">Location (city, country)</label><input id="f_location"></div>
+      <div><label for="f_contact">Contact person</label><input id="f_contact"></div>
+      <div><label for="f_phone">Phone / WhatsApp</label><input id="f_phone" type="tel"></div>
+      <div><label for="f_email">Email</label><input id="f_email" type="email"></div>
+      <div><label for="f_status">Status</label><select id="f_status"><option>New prospect</option><option>Researched</option><option>Contacted</option><option>Interested</option><option>Demo prepared</option><option>Quotation sent</option><option>Won</option><option>Lost</option></select></div>
+      <div class="full"><label for="f_problem">Identified problem</label><textarea id="f_problem" placeholder="What is missing or broken for them? (no website, takes bookings on WhatsApp, diary bookings...)"></textarea></div>
+      <div><label for="f_contacted">Date contacted</label><input id="f_contacted" type="date"></div>
+      <div><label for="f_followup">Follow-up date</label><input id="f_followup" type="date"></div>
+      <div><label for="f_demo">Demo link</label><input id="f_demo" placeholder="https://..."></div>
+      <div><label for="f_quote">Quotation status</label><select id="f_quote"><option>Not quoted</option><option>Quote requested</option><option>Quote sent</option><option>Quote accepted</option><option>Quote declined</option></select></div>
+      <div class="full"><label for="f_response">Response so far</label><textarea id="f_response" placeholder="What did they say? When?"></textarea></div>
+      <div class="full"><label for="f_outcome">Final outcome</label><input id="f_outcome" placeholder="Won: Rental Complete, ₹ quote sent. Lost: chose another firm."></div>
+    </div>
+    <div class="acts"><button type="button" id="del">Delete</button><button type="button" id="cancel">Cancel</button><button type="button" class="p" id="save">Save prospect</button></div>
+    <p class="hint" id="msg"></p>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  var KEY="opiius:leads:v1";
+  var ST=["New prospect","Researched","Contacted","Interested","Demo prepared","Quotation sent","Won","Lost"];
+  var F=["business","industry","website","location","contact","phone","email","status","problem","contacted","followup","demo","quote","response","outcome"];
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  var load=function(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}};
+  var saveAll=function(rows){try{localStorage.setItem(KEY,JSON.stringify(rows))}catch(e){alert("Could not save in this browser. Storage may be full.")}};
+  var rows=load();
+  var today=function(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)};
+  var addDays=function(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)};
+  function fillSel(el,arr,allLabel){el.innerHTML='<option value="">'+allLabel+'</option>'+arr.map(function(x){return '<option>'+esc(x)+'</option>'}).join("")}
+  fillSel($("fs"),ST,"All statuses");fillSel($("fi"),[],"All industries");
+  function refreshIndustry(){var inds=[];rows.forEach(function(r){if(r.industry&&inds.indexOf(r.industry)<0)inds.push(r.industry)});inds.sort();var cur=$("fi").value;fillSel($("fi"),inds,"All industries");$("fi").value=cur}
+  function filtered(){
+    var q=$("q").value.trim().toLowerCase(),s=$("fs").value,i=$("fi").value,d=$("fd").value,t=today(),w=addDays(7);
+    return rows.filter(function(r){
+      if(s&&r.status!==s)return false;
+      if(i&&r.industry!==i)return false;
+      if(d==="due"&&!(r.followup&&r.followup<=t&&r.status!=="Won"&&r.status!=="Lost"))return false;
+      if(d==="week"&&!(r.followup&&r.followup>t&&r.followup<=w))return false;
+      if(d==="none"&&r.followup)return false;
+      if(q){var hay=F.map(function(k){return r[k]||""}).join(" ").toLowerCase();if(hay.indexOf(q)<0)return false}
+      return true;
+    }).sort(function(a,b){var x=a.followup||"9999",y=b.followup||"9999";return x<y?-1:x>y?1:0});
+  }
+  function render(){
+    var f=filtered(),t=today(),w=addDays(7);
+    var due=rows.filter(function(r){return r.followup&&r.followup<=t&&r.status!=="Won"&&r.status!=="Lost"}).length;
+    var won=rows.filter(function(r){return r.status==="Won"}).length;
+    var open=rows.filter(function(r){return r.status!=="Won"&&r.status!=="Lost"}).length;
+    var kp=[[rows.length,"Prospects"],[open,"Open"],[rows.filter(function(r){return r.status==="Contacted"}).length,"Contacted"],[rows.filter(function(r){return r.status==="Interested"||r.status==="Demo prepared"}).length,"Interested / demo"],[rows.filter(function(r){return r.status==="Quotation sent"}).length,"Quote sent"],[due,"Follow-up due"]];
+    $("kpis").innerHTML=kp.map(function(k,i){return '<div class="kpi'+(i===5&&k[0]?" due":"")+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join("")+'<div class="kpi"><b>'+won+'</b><span>Won</span></div><div class="kpi"><b>'+rows.filter(function(r){return r.status==="Lost"}).length+'</b><span>Lost</span></div>';
+    $("cnt").textContent="("+f.length+" of "+rows.length+")";
+    $("empty").hidden=f.length>0;
+    if(!f.length){$("tbl").innerHTML="";return}
+    $("tbl").innerHTML='<tr><th>Business</th><th>Status</th><th>Contact</th><th>Problem</th><th>Contacted</th><th>Follow-up</th><th>Quote</th><th>Actions</th></tr>'+f.map(function(r){
+      var ph=String(r.phone||"").replace(/\D/g,"");if(ph.length===10)ph="91"+ph;
+      var fu=r.followup?(r.followup<t&&r.status!=="Won"&&r.status!=="Lost"?'<span class="due-tag">'+esc(r.followup)+' (overdue)</span>':(r.followup<=w&&r.status!=="Won"&&r.status!=="Lost"?'<span class="due-tag">'+esc(r.followup)+'</span>':esc(r.followup))):"—";
+      return '<tr><td><b>'+esc(r.business)+'</b>'+(r.industry?'<br><span class="muted">'+esc(r.industry)+'</span>':'')+(r.location?'<br><span class="muted small">'+esc(r.location)+'</span>':'')+'</td>'+
+      '<td><span class="st '+esc(String(r.status).replace(/ /g,"."))+'">'+esc(r.status)+'</span></td>'+
+      '<td>'+(r.contact?esc(r.contact)+"<br>":"")+(ph?'<a href="https://wa.me/'+ph+'" target="_blank" rel="noopener">WhatsApp ↗</a> ':"")+(r.phone?'<a href="tel:+'+ph+'">Call</a>':"")+(r.email?'<br><a href="mailto:'+esc(r.email)+'">'+esc(r.email)+'</a>':"")+(r.website?'<br><a href="'+esc(r.website)+'" target="_blank" rel="noopener">Website ↗</a>':"")+'</td>'+
+      '<td style="max-width:240px">'+esc(r.problem||"—")+(r.response?'<br><span class="muted small">Reply: '+esc(r.response)+'</span>':'')+(r.demo?'<br><a href="'+esc(r.demo)+'" target="_blank" rel="noopener">Demo ↗</a>':'')+'</td>'+
+      '<td>'+(r.contacted?esc(r.contacted):"—")+'</td><td>'+fu+'</td><td>'+esc(r.quote||"Not quoted")+'</td>'+
+      '<td><div class="row-actions"><button class="link" data-edit="'+esc(r.id)+'">Edit</button></div></td></tr>';
+    }).join("");
+    refreshIndustry();
+  }
+  ["q","fs","fi","fd"].forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render)});
+  var dlg=$("dlg"),editing=null;
+  function openDlg(row){
+    editing=row||null;$("dlgHead").textContent=row?"Edit prospect":"Add prospect";$("msg").textContent="";$("del").hidden=!row;
+    F.forEach(function(k){$("f_"+k).value=row?(row[k]||""):""});
+    if(!row){$("f_status").value="New prospect";$("f_quote").value="Not quoted"}
+    $("id").value=row?row.id:"";
+    dlg.showModal();
+  }
+  $("add").addEventListener("click",function(){openDlg(null)});
+  $("x").addEventListener("click",function(){dlg.close()});
+  $("cancel").addEventListener("click",function(){dlg.close()});
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-edit]"):null;if(!b)return;
+    var r=rows.filter(function(x){return x.id===b.getAttribute("data-edit")})[0];if(r)openDlg(r);
+  });
+  $("save").addEventListener("click",function(){
+    var name=$("f_business").value.trim();
+    if(!name){$("msg").textContent="Add a business name first.";$("f_business").focus();return}
+    var o={id:editing?editing.id:("L"+Date.now().toString(36)+Math.random().toString(36).slice(2,5))};
+    F.forEach(function(k){o[k]=$("f_"+k).value.trim()});
+    if(editing){rows=rows.map(function(r){return r.id===editing.id?o:r})}else rows.push(o);
+    saveAll(rows);dlg.close();render();
+  });
+  $("del").addEventListener("click",function(){
+    if(!editing)return;if(!confirm("Delete "+editing.business+"? This cannot be undone."))return;
+    rows=rows.filter(function(r){return r.id!==editing.id});saveAll(rows);dlg.close();render();
+  });
+  /* CSV export */
+  var COLS=["business","industry","website","location","contact","phone","email","status","problem","contacted","followup","demo","quote","response","outcome"];
+  $("csv").addEventListener("click",function(){
+    if(!rows.length)return;
+    var lines=[COLS.join(",")].concat(rows.map(function(r){return COLS.map(function(c){return '"'+String(r[c]==null?"":r[c]).replace(/"/g,'""')+'"'}).join(",")}));
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv"}));a.download="opiius-prospects.csv";a.click();
+  });
+  /* CSV import: first row must be headers using the same names (or common variants) */
+  $("impBtn").addEventListener("click",function(){$("imp").click()});
+  function parseCSV(text){
+    var rows=[],row=[],cell="",q=false;
+    for(var i=0;i<text.length;i++){var c=text[i];
+      if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+      else if(c==='"')q=true;
+      else if(c===","){row.push(cell);cell=""}
+      else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell);rows.push(row);row=[];cell=""}
+      else cell+=c;
+    }
+    if(cell||row.length){row.push(cell);rows.push(row)}
+    return rows.filter(function(r){return r.some(function(x){return x.trim()})});
+  }
+  $("imp").addEventListener("change",function(e){
+    var file=e.target.files[0];if(!file)return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      var data=parseCSV(String(rd.result));if(data.length<2){alert("The CSV looks empty.");return}
+      var head=data[0].map(function(h){return h.trim().toLowerCase().replace(/[^a-z]/g,"")});
+      var map={name:"business",business:"business",company:"business",industry:"industry",niche:"industry",website:"website",url:"website",location:"location",city:"location",contact:"contact",owner:"contact",phone:"phone",whatsapp:"phone",mobile:"phone",email:"email",status:"status",problem:"problem",notes:"problem",contacted:"contacted",followup:"followup",demo:"demo",quote:"quote",response:"response",outcome:"outcome"};
+      var added=0;
+      data.slice(1).forEach(function(r){
+        var o={id:"L"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+        head.forEach(function(h,idx){var k=map[h];if(k&&r[idx]!=null)o[k]=String(r[idx]).trim()});
+        if(!o.business)return;
+        if(!o.status||ST.indexOf(o.status)<0)o.status="New prospect";
+        if(!o.quote)o.quote="Not quoted";
+        var dup=rows.some(function(x){return x.business.toLowerCase()===o.business.toLowerCase()});if(dup)return;
+        rows.push(o);added++;
+      });
+      saveAll(rows);render();alert("Imported "+added+" new prospects. Duplicates were skipped.");
+      e.target.value="";
+    };
+    rd.readAsText(file);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
