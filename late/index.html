@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UK late payment calculator: interest and £40–£100 compensation · OPIIUS Paid</title>
+<meta name="description" content="Free UK late payment calculator. See the statutory interest and the fixed £40, £70 or £100 compensation a business client owes you on a late invoice, under the Late Payment of Commercial Debts Act 1998.">
+<link rel="canonical" href="https://opiius.online/late/">
+<meta name="theme-color" content="#ececec">
+<meta property="og:title" content="What does your late payer owe you? UK late payment calculator">
+<meta property="og:description" content="Interest at 8% above base rate, plus £40, £70 or £100 per invoice. Work out yours in 10 seconds.">
+<meta property="og:url" content="https://opiius.online/late/">
+<link rel="icon" type="image/svg+xml" href="/assets/site/logo/opiius-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site/site.css">
+<style>
+main{padding:28px 0 64px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.top a.brand{font-weight:800;letter-spacing:-.02em;font-size:18px}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:18px 0 14px}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);color:var(--ink2);max-width:640px}
+.card{background:var(--white);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(20px,4vw,36px);margin-top:28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.hint{font-size:13px;color:var(--dim);margin-top:5px}
+input{width:100%;min-height:52px;border-radius:14px;border:1.5px solid rgba(0,0,0,.14);background:var(--paper);padding:0 14px;font-size:18px;font-weight:600}
+input:focus{border-color:var(--ink);outline:none;background:#fff}
+.money{position:relative}.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--dim)}
+.money input{padding-left:30px}
+.result{margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
+.total{font-size:clamp(40px,7vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.total small{display:block;font-size:15px;font-weight:600;color:var(--dim);letter-spacing:0;margin-top:8px}
+.rows{margin-top:20px;display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--paper);border-radius:14px;font-weight:600}
+.row b{font-weight:800}
+.note{font-size:14px;color:var(--dim);margin-top:14px}
+.ok{color:var(--good)}.warn{color:var(--bad)}
+.cta{background:var(--dark);color:#fff;border-radius:var(--r);padding:clamp(22px,4vw,40px);margin-top:28px}
+.cta h2{font-size:clamp(26px,4vw,38px)}.cta p{color:#c9c9cf;margin-top:10px;max-width:620px}
+.cta .btn{margin-top:20px}
+.facts{margin-top:40px}.facts h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:14px}
+.facts ul{padding-left:20px;color:var(--ink2)}.facts li{margin:8px 0}
+.facts a{text-decoration:underline}
+table.rates{border-collapse:collapse;margin-top:10px;font-size:15px}
+table.rates td,table.rates th{padding:6px 14px 6px 0;text-align:left}
+footer{margin-top:48px;font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to calculator</a>
+<div class="wrap narrow">
+<header class="top"><a class="brand" href="/">OPIIUS</a><a class="btn sm line" href="#check">Free invoice check</a></header>
+<main>
+<section class="hero">
+<h1>What does your late payer owe you?</h1>
+<p class="lead">If another business pays your invoice late, UK law lets you add interest at 8% above the Bank of England base rate, plus a fixed £40, £70 or £100. Even if your contract never mentioned it. Work out yours in 10 seconds.</p>
+</section>
+
+<section class="card" id="calc" aria-labelledby="calc-h">
+<h2 id="calc-h" class="sr">Late payment calculator</h2>
+<div class="grid">
+<div><label for="amt">Invoice amount</label><div class="money"><span>£</span><input id="amt" inputmode="decimal" value="5000" autocomplete="off"></div><p class="hint">The unpaid amount, including VAT.</p></div>
+<div><label for="due">Payment was due on</label><input id="due" type="date"><p class="hint">No agreed date? Use 30 days after the invoice or delivery.</p></div>
+<div><label for="paid">Paid on (or today)</label><input id="paid" type="date"></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="total" id="total">£0.00<small>owed on top of the invoice</small></div>
+<div class="rows">
+<div class="row"><span>Days late</span><b id="days">0</b></div>
+<div class="row"><span>Statutory interest (<span id="rate">0</span>% a year)</span><b id="int">£0.00</b></div>
+<div class="row"><span>Fixed compensation</span><b id="comp">£0.00</b></div>
+</div>
+<p class="note" id="msg"></p>
+</div>
+</section>
+
+<section class="cta" id="check">
+<h2>Want it chased for you, politely?</h2>
+<p>Send us three past or overdue invoices. We'll work out what each client owes you and draft the chasing emails in your name, with the legal charges added. Free, no card needed. You approve every email before it goes.</p>
+<a class="btn red" id="mail" href="mailto:tunudevi15@gmail.com?subject=Free%20late%20invoice%20check">Get my free check</a>
+<p style="font-size:13px;margin-top:12px;color:#9a9aa1">Opens your email app. Business-to-business invoices only.</p>
+</section>
+
+<section class="facts">
+<h2>How the law works</h2>
+<ul>
+<li>It applies when one business sells to another on credit and is paid late. It does not apply to sales to consumers.</li>
+<li>Payment is late after the agreed date. If no date was agreed, it's late 30 days after the client received the invoice or the goods or service, whichever is later.</li>
+<li>Interest runs every day at 8% plus the Bank of England "reference rate": the base rate on 31 December (for interest starting January to June) or 30 June (for interest starting July to December).</li>
+<li>Fixed compensation is per invoice: £40 under £1,000, £70 from £1,000 to £9,999.99, £100 from £10,000. You can also claim reasonable extra recovery costs.</li>
+<li>Read the official rules on <a href="https://www.gov.uk/late-commercial-payments-interest-debt-recovery" rel="noopener">GOV.UK</a>.</li>
+</ul>
+<table class="rates" aria-label="Reference rates used by this calculator">
+<tr><th>Interest starts</th><th>Reference rate</th><th>Statutory rate</th></tr>
+<tr><td>Jan–Jun 2025</td><td>4.75%</td><td>12.75%</td></tr>
+<tr><td>Jul–Dec 2025</td><td>4.25%</td><td>12.25%</td></tr>
+<tr><td>Jan–Jun 2026</td><td>3.75%</td><td>11.75%</td></tr>
+<tr><td>Jul–Dec 2026</td><td>3.75%</td><td>11.75%</td></tr>
+<tr><td>Jan–Jun 2027</td><td>4.00%</td><td>12.00%</td></tr>
+</table>
+</section>
+
+<footer>
+<p>A free tool from OPIIUS. This calculator gives an estimate, not legal advice. Your contract may set a different fair rate of interest. Check GOV.UK or a solicitor before taking legal action.</p>
+</footer>
+</main>
+</div>
+<script>
+(function(){
+  var REF=[["2025-01-01",4.75],["2025-07-01",4.25],["2026-01-01",3.75],["2026-07-01",3.75],["2027-01-01",4.00]];
+  var $=function(id){return document.getElementById(id)};
+  function iso(d){return d.toISOString().slice(0,10)}
+  var today=new Date();today.setUTCHours(0,0,0,0);
+  var due0=new Date(today);due0.setUTCDate(due0.getUTCDate()-45);
+  $("due").value=iso(due0);$("paid").value=iso(today);
+  function gbp(n){return "£"+n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function refFor(start){var r=null;for(var i=0;i<REF.length;i++){if(start>=REF[i][0])r=REF[i][1]}return r}
+  function calc(){
+    var amt=parseFloat(String($("amt").value).replace(/[£,\s]/g,""))||0;
+    var due=new Date($("due").value+"T00:00:00Z"),paid=new Date($("paid").value+"T00:00:00Z");
+    var msg="";var days=Math.round((paid-due)/864e5);
+    if(isNaN(days)||amt<=0){days=0}
+    if(days<0)days=0;
+    var start=new Date(due);start.setUTCDate(start.getUTCDate()+1);
+    var ref=refFor(iso(start));
+    if(ref===null){ref=REF[0][1];msg="Dates before 2025 use the oldest rate shown here; check GOV.UK for the exact rate."}
+    var rate=8+ref;
+    var interest=days>0?amt*(rate/100)*days/365:0;
+    var comp=days>0&&amt>0?(amt<1000?40:(amt<10000?70:100)):0;
+    $("days").textContent=days;$("rate").textContent=rate.toFixed(2);
+    $("int").textContent=gbp(interest);$("comp").textContent=gbp(comp);
+    $("total").firstChild.nodeValue=gbp(interest+comp);
+    if(days===0&&!msg)msg="Not late yet. Interest starts the day after the due date.";
+    else if(!msg)msg="Interest keeps growing by "+gbp(amt*(rate/100)/365)+" for every extra day it stays unpaid.";
+    $("msg").textContent=msg;
+    var body="Hi,\n\nI'd like the free late invoice check.\n\nMy calculator result: invoice "+gbp(amt)+", "+days+" days late, "+gbp(interest+comp)+" in legal charges.\n\nCompany name:\nWhat we do:\n\nThanks";
+    $("mail").href="mailto:tunudevi15@gmail.com?subject="+encodeURIComponent("Free late invoice check")+"&body="+encodeURIComponent(body);
+  }
+  ["amt","due","paid"].forEach(function(id){$(id).addEventListener("input",calc)});
+  calc();
+})();
+</script>
+</body>
+</html>
