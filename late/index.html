@@ -78,7 +78,7 @@ footer{margin-top:48px;font-size:13px;color:var(--dim)}
 <section class="cta" id="check">
 <h2>Want it chased for you, politely?</h2>
 <p>Send us three past or overdue invoices. We'll work out what each client owes you and draft the chasing emails in your name, with the legal charges added. Free, no card needed. You approve every email before it goes.</p>
-<a class="btn red" id="mail" href="mailto:tunudevi15@gmail.com?subject=Free%20late%20invoice%20check">Get my free check</a>
+<a class="btn red" id="mail" href="mailto:opiiusservice@gmail.com?subject=Free%20late%20invoice%20check">Get my free check</a>
 <p style="font-size:13px;margin-top:12px;color:#9a9aa1">Opens your email app. Business-to-business invoices only.</p>
 </section>
 
@@ -135,7 +135,7 @@ footer{margin-top:48px;font-size:13px;color:var(--dim)}
     else if(!msg)msg="Interest keeps growing by "+gbp(amt*(rate/100)/365)+" for every extra day it stays unpaid.";
     $("msg").textContent=msg;
     var body="Hi,\n\nI'd like the free late invoice check.\n\nMy calculator result: invoice "+gbp(amt)+", "+days+" days late, "+gbp(interest+comp)+" in legal charges.\n\nCompany name:\nWhat we do:\n\nThanks";
-    $("mail").href="mailto:tunudevi15@gmail.com?subject="+encodeURIComponent("Free late invoice check")+"&body="+encodeURIComponent(body);
+    $("mail").href="mailto:opiiusservice@gmail.com?subject="+encodeURIComponent("Free late invoice check")+"&body="+encodeURIComponent(body);
   }
   ["amt","due","paid"].forEach(function(id){$(id).addEventListener("input",calc)});
   calc();
