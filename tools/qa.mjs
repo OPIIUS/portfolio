@@ -89,7 +89,7 @@ await page.locator("form.op-form button[type=submit]").click();
 await page.locator(".done .ref b").waitFor({ state: "visible", timeout: 8000 });
 let ref = await page.locator(".done .ref b").textContent();
 ok(/^OP-\d{6}-[A-Z0-9]{5}$/.test(ref), `success panel shows reference ${ref}`);
-ok(payload && payload.type === "project" && payload.ref === ref && payload.vehicle === "Rental website + manager" && payload.page === "home" && payload.phone === "8638830682", `form payload correct: vehicle=${payload && payload.vehicle}, page=${payload && payload.page}`);
+ok(payload && payload.type === "project" && payload.ref === ref && payload.vehicle === "Business website" && payload.page === "home" && payload.phone === "8638830682", `form payload correct: vehicle=${payload && payload.vehicle}, page=${payload && payload.page}`);
 ok(await page.locator("form.op-form").isHidden(), "form hides after success");
 // 3c. failure path on a fresh page
 const p2 = await ctx.newPage();
