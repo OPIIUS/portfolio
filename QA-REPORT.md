@@ -70,6 +70,7 @@ Last updated: 18 December 2026. All work is local in this folder (`opiius-site/`
 Owner instruction (18 Dec 2026): website pricing changed to **₹5,000 one time in India, $300 outside India**.
 Update (23 Dec 2026, owner instruction): the outside-India website price is now **$600 one time**. India stays ₹5,000.
 Update (24 Dec 2026, owner instruction): the India website price is now **₹7,000 one time**. Outside India stays $600.
+Update (25 Dec 2026, owner instruction): "Website + management software" is published at **₹20,000** in India (replaces "Rental Complete, quoted"). Outside India it is quoted.
 The earlier monthly prices (₹2,000/month basic, up to ₹5,000/month advanced; $120/$300 outside India) were removed from every page.
 
 | Path | Published price | Source |
