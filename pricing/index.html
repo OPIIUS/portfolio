@@ -6,7 +6,7 @@
 <title>Pricing and buying terms · OPIIUS</title>
 <meta name="description" content="OPIIUS prices: a business website is ₹7,000 one time in India ($600 outside India). Website plus management software is ₹20,000 one time in India, or $1,500 outside India. Custom software is quoted after a free plan and demo. Clear terms before you pay.">
 <link rel="canonical" href="https://opiius.online/pricing/">
-<meta name="theme-color" content="#f5f3ee">
+<meta name="theme-color" content="#0b5c3b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OPIIUS">
 <meta property="og:title" content="Pricing and buying terms · OPIIUS">
@@ -17,9 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/site/logo/opiius-mark.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/site/logo/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/site/logo/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="/assets/site/font/opx.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pricing and buying terms","url":"https://opiius.online/pricing/","description":"OPIIUS prices: a business website is ₹7,000 one time in India ($600 outside India). Website plus management software is ₹20,000 one time in India, or $1,500 outside India. Custom software is quoted after a free plan and demo."}</script>
 </head>
@@ -29,10 +27,11 @@
 <nav class="nav" id="nav" aria-label="Main">
   <a class="logo" href="/" aria-label="OPIIUS home"><img src="/assets/site/logo/opiius-mark.svg" width="30" height="30" alt="">OPIIUS</a>
   <div class="links">
-    <a href="/rental-businesses/">Rental businesses</a>
     <a href="/websites/">Websites</a>
     <a href="/software/">Software</a>
     <a href="/work/">Work</a>
+    <a href="/rental-businesses/">For rentals</a>
+    <a href="/edge/">CCTV AI</a>
     <a href="/pricing/" aria-current="page">Pricing</a>
   </div>
   <a class="btn dark" href="#enquire" data-track="pricing_nav_quote">Get a quote</a>
@@ -44,7 +43,7 @@
   <div class="wrap">
     <p class="crumb"><a href="/">Home</a> / Pricing</p>
     <span class="lbl">Pricing</span>
-    <h1 style="margin-top:18px">Two clear prices. A written quote for anything custom.</h1>
+    <h1>Two clear prices. A written quote for anything custom.</h1>
     <p class="lead">A business website is ₹7,000 one time in India, or $600 outside India. Paid once, with no monthly fee. Website plus management software is ₹20,000 one time in India, or $1,500 outside India. Custom software is quoted in writing after a free plan and demo.</p>
     <div class="ctas">
       <a class="btn dark" href="#plans" data-track="pricing_hero_plans">See what is included</a>
@@ -54,31 +53,32 @@
 </header>
 
 <section class="sec" id="plans"><div class="wrap">
+  <div class="region" role="group" aria-label="Where is your business?" style="margin-bottom:26px"><button type="button" data-region="in" aria-pressed="true">India</button><button type="button" data-region="out" aria-pressed="false">Outside India</button></div>
   <div class="plans">
     <article class="plan feature rv">
       <span class="flag demo">Published price</span>
       <h3>Business website</h3>
-      <div class="price">₹7,000<small>one time · $600 outside India</small></div>
+      <div class="price"><span data-in="₹7,000" data-out="$600">₹7,000</span><small>one time</small></div>
       <p>A custom website, built for your business and handed over to you. Paid once. No monthly website fee.</p>
       <ul class="ticks dark">
         <li>Free preview in 2–3 days</li>
-        <li>₹7,000 one time in India · $600 one time outside India</li>
+        <li>Enquiries sent to your WhatsApp</li>
         <li>Live in about a week after you approve</li>
         <li>Scope and handover written in your quote</li>
       </ul>
-      <a class="btn light" href="#enquire" data-track="pricing_website" data-plan="Business website — ₹7,000 one-time (India)">Start with a free preview</a>
+      <a class="btn light" href="#enquire" data-track="pricing_website" data-need="Business website" data-plan="Business website — ₹7,000 one-time (India)" data-plan-out="Business website — $600 one-time (outside India)">Start with a free preview</a>
     </article>
     <article class="plan rv">
       <span class="flag demo">Published price</span>
       <h3>Website + management software</h3>
-      <div class="price">₹20,000<small>one time in India · $1,500 outside India</small></div>
+      <div class="price"><span data-in="₹20,000" data-out="$1,500">₹20,000</span><small>one time</small></div>
       <p>Your website, plus one dashboard to run the business: bookings, customers, payments and reports.</p>
       <ul class="ticks">
         <li>Everything in the business website</li>
         <li>Dashboard set up with your details</li>
         <li>Staff training and handover</li>
       </ul>
-      <a class="btn line" href="#enquire" data-track="pricing_rental_complete" data-plan="Website + management software — ₹20,000 one-time (India)">Get a free preview and demo</a>
+      <a class="btn line" href="#enquire" data-track="pricing_rental_complete" data-need="Website + management software" data-plan="Website + management software — ₹20,000 one-time (India)" data-plan-out="Website + management software — $1,500 one-time (outside India)">Get a free preview and demo</a>
     </article>
     <article class="plan rv">
       <span class="flag sample">For operations</span>
@@ -90,7 +90,7 @@
         <li>Quoted per project, with the scope in writing</li>
         <li>Your data can be downloaded</li>
       </ul>
-      <a class="btn line" href="#enquire" data-track="pricing_software" data-plan="Custom software — quote after free demo">Get a free plan and demo</a>
+      <a class="btn line" href="#enquire" data-track="pricing_software" data-need="Custom software" data-plan="Custom software — quote after free demo">Get a free plan and demo</a>
     </article>
   </div>
   <p class="small muted rv" style="margin-top:16px">Two prices are fixed and published, both paid once. Business website: ₹7,000 in India, $600 outside India. Website + management software: ₹20,000 in India, $1,500 outside India. Custom software and extra scope are quoted in writing, because the cost depends on the work. We do not add charges you have not approved.</p>
@@ -131,7 +131,7 @@
   </div>
 </div></section>
 
-<section class="cta" id="enquire">
+<section class="cta on-c" id="enquire">
   <div class="wrap book">
     <div>
       <span class="lbl rv">Get a quote</span>
@@ -146,7 +146,7 @@
           <label id="needL">What do you need? <span class="req">*</span></label>
           <div class="chips" role="group" aria-labelledby="needL">
             <button type="button" class="chip" data-value="Business website" aria-pressed="false">Business website</button>
-            <button type="button" class="chip" data-value="Rental website + manager" aria-pressed="false">Rental website + manager</button>
+            <button type="button" class="chip" data-value="Website + management software" aria-pressed="false">Website + management software</button>
             <button type="button" class="chip" data-value="Custom software" aria-pressed="false">Custom software</button>
             <button type="button" class="chip" data-value="Not sure yet" aria-pressed="false">Not sure yet</button>
           </div>
@@ -192,17 +192,16 @@
   <div class="wrap">
     <div class="ft">
       <div class="me">
-        <a class="logo" href="/"><img src="/assets/site/logo/opiius-mark.svg" width="30" height="30" alt="">OPIIUS</a>
-        <p>Websites and business software for rental businesses, clinics and local companies. Built by hand in Guwahati, Assam, India. Serving clients across India and abroad.</p>
-        <p class="wa-line"><a class="tlink" href="https://wa.me/918638830682?text=Hi%20OPIIUS%2C%20I%27d%20like%20a%20quote%20for%20a%20website%20or%20software." target="_blank" rel="noopener" data-wa="footer">WhatsApp 86388 30682</a></p>
+        <a class="logo" href="/"><img src="/assets/site/logo/opiius-mark.svg" width="26" height="26" alt="">OPIIUS</a>
+        <p>Websites and business software for shops, clinics, cafés, salons, stays and rental firms. Made in Guwahati, Assam, India. Serving clients across India and abroad.</p>
+        <p class="wa-line"><a class="tlink" href="https://wa.me/918638830682?text=Hi%20OPIIUS%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20or%20software%20for%20my%20business." target="_blank" rel="noopener" data-wa="footer">WhatsApp 86388 30682</a></p>
       </div>
-      <div><h4>Solutions</h4><ul><li><a href="/rental-businesses/">Rental businesses</a></li><li><a href="/websites/">Business websites</a></li><li><a href="/software/">Custom software</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+      <div><h4>Solutions</h4><ul><li><a href="/rental-businesses/">Rental businesses</a></li><li><a href="/websites/">Business websites</a></li><li><a href="/software/">Custom software</a></li><li><a href="/edge/">OPIIUS Edge (AI for CCTV)</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
       <div><h4>See</h4><ul><li><a href="/work/">Our work</a></li><li><a href="/demos/">Software demos</a></li><li><a href="/demos/rental-manager/">Rental Manager demo</a></li><li><a href="/samples/clinic/">Clinic sample</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:opiiusservice@gmail.com">opiiusservice@gmail.com</a></li><li><a href="https://github.com/OPIIUS" target="_blank" rel="noopener">github.com/OPIIUS</a></li><li><a href="/#enquire">Get a free preview</a></li></ul></div>
     </div>
-    <div class="fb"><span>© <span data-year>2026</span> OPIIUS</span><span>Websites · Rental software · Automation</span></div>
+    <div class="fb"><span>© <span data-year>2026</span> OPIIUS</span><span>Guwahati, India</span></div>
   </div>
-  <div class="word" aria-hidden="true">OPIIUS</div>
 </footer>
 <script src="/assets/site/site.js" defer></script>
 </body>

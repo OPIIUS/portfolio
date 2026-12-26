@@ -118,3 +118,13 @@ Tested with Playwright against a local server (`python -m http.server 8099`, roo
    demo, and the offer of a free website preview in 2–3 days. Keep it personal; no bulk blasts.
 4. Log every reply and follow up on the dates the tracker shows. Ask interested owners for a written "yes" on scope
    before starting the build.
+
+
+## Redesign, 26 December 2026
+
+- New look on every main page: self-hosted wide typeface, full-bleed colour, real phone screens.
+- Home: row of 11 business types (drag, arrows, keys, pause) that recolours the page and fills in the enquiry form;
+  four stacked panels with a bracelet that opens on scroll or drag; live client sites; software tabs; India / outside
+  India price switch (starts from the visitor's time zone); three-step enquiry form; action bar on phones.
+- Checks: `node tools/qa.mjs` 90 of 90; separate interaction and width checks (1920 to 320 px) all passed.
+- Not checked: a physical phone, Safari, and a real enquiry sent end to end.
