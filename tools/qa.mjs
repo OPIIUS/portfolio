@@ -73,15 +73,23 @@ ok(wa.length >= 2 && wa.every(h => h.includes("wa.me/918638830682")), `WhatsApp 
 // 3a. validation
 await page.goto(BASE + "/", { waitUntil: "load" });
 await page.locator("#enquire").scrollIntoViewIfNeeded();
-await page.locator("form.op-form button[type=submit]").click();
+const next = page.locator("form.op-form button[type=submit]");
+await page.selectOption("#bKind", "Café");
+await next.click();
+await next.click();
 let err = await page.locator("form.op-form .err").textContent();
+ok(/about your business/i.test(err) && await page.locator("#bMsg").isVisible(), `step 2 asks about the business: "${err}"`);
+await page.fill("#bMsg", "Test message from the local QA script.");
+await next.click();
+ok(await page.locator("#bName").isVisible(), "step 3 shows the contact fields");
+await next.click();
+err = await page.locator("form.op-form .err").textContent();
 ok(/name/i.test(err), `empty submit asks for name: "${err}"`);
 await page.fill("#bName", "QA Test");
 await page.locator("form.op-form button[type=submit]").click();
 err = await page.locator("form.op-form .err").textContent();
 ok(/WhatsApp number/i.test(err), `missing phone is caught: "${err}"`);
 await page.fill("#bPhone", "8638830682");
-await page.fill("#bMsg", "Test message from the local QA script.");
 // 3b. success with mock
 let payload = null;
 await page.route("https://script.google.com/**", async route => { const d0 = JSON.parse(route.request().postData()); if (d0 && d0.type === "project") payload = d0; await route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true,"v":5,"notified":["email"]}' }); });
