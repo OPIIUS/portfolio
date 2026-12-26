@@ -284,3 +284,16 @@
   if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
   if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
 })();
+
+/* smoothness helpers: decode pictures off the main thread, and let videos play only while they are on screen */
+(function () {
+  [].forEach.call(document.querySelectorAll("img:not([decoding])"), function (im) { im.decoding = "async"; });
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+    });
+  }, { threshold: .1 });
+  [].forEach.call(document.querySelectorAll("video[autoplay]"), function (v) { io.observe(v); });
+})();

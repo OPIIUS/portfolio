@@ -21,15 +21,22 @@
       });
       films();
     };
-    /* each phone plays a short recording of the real site in use; only the ones near the middle play */
+    /* only the phone in the middle plays its recording; its neighbours load quietly, the rest stay still.
+       One video at a time keeps the row at full frame rate on phones as well as computers. */
+    var vids = ph.map(function (p) { return p.querySelector("video"); });
     var films = function () {
-      ph.forEach(function (p, i) {
-        var v = p.querySelector("video"); if (!v) return;
-        var near = Math.abs(wrap(i - pos)) < 1.6 && seen && !still && !document.hidden;
-        if (near) {
-          if (!v.src) { v.src = v.getAttribute("data-src"); v.addEventListener("playing", function () { v.classList.add("on"); }); }
-          if (v.paused) { var pr = v.play(); if (pr) pr.catch(function () {}); }
-        } else if (!v.paused) v.pause();
+      vids.forEach(function (v, i) {
+        if (!v) return;
+        var a = Math.abs(wrap(i - pos)), live = seen && !still && !document.hidden;
+        if (a < 1.6 && live && !v.src) {
+          v.preload = "auto"; v.src = v.getAttribute("data-src");
+          v.addEventListener("playing", function () { v.classList.add("on"); });
+        }
+        if (a < .35 && live) { if (v.paused) { var pr = v.play(); if (pr) pr.catch(function () {}); } }
+        else if (!v.paused) {
+          v.pause(); v.classList.remove("on");
+          setTimeout(function () { if (v.paused) try { v.currentTime = 0; } catch (e) {} }, 650);
+        }
       });
     };
     var show = function (i) {
@@ -44,10 +51,12 @@
       if (u) link.removeAttribute("data-wa"); else link.setAttribute("data-wa", g("dm"));
       ph.forEach(function (q, k) { q.tabIndex = k === i ? 0 : -1; q.setAttribute("aria-current", k === i ? "true" : "false"); });
     };
-    var step = function () {
-      var gap = to - pos;
-      if (Math.abs(gap) < .002) { pos = to; place(); raf = 0; return; }
-      pos += gap * .11; place(); raf = requestAnimationFrame(step);
+    /* glide toward the target at the same speed on 60, 90 and 120 Hz screens */
+    var lastT = 0;
+    var step = function (t) {
+      var gap = to - pos, dt = lastT ? Math.min(64, t - lastT) : 16.7; lastT = t;
+      if (Math.abs(gap) < .002) { pos = to; place(); raf = 0; lastT = 0; return; }
+      pos += gap * (1 - Math.pow(.89, dt / 16.7)); place(); raf = requestAnimationFrame(step);
     };
     var go = function (t) {
       to = t; var i = ((Math.round(t) % n) + n) % n; if (i !== on) show(i);
