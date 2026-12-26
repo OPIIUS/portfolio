@@ -19,6 +19,18 @@
         p.style.zIndex = 20 - Math.round(a * 2);
         p.style.visibility = a > 4.6 ? "hidden" : "";
       });
+      films();
+    };
+    /* each phone plays a short recording of the real site in use; only the ones near the middle play */
+    var films = function () {
+      ph.forEach(function (p, i) {
+        var v = p.querySelector("video"); if (!v) return;
+        var near = Math.abs(wrap(i - pos)) < 1.6 && seen && !still && !document.hidden;
+        if (near) {
+          if (!v.src) { v.src = v.getAttribute("data-src"); v.addEventListener("playing", function () { v.classList.add("on"); }); }
+          if (v.paused) { var pr = v.play(); if (pr) pr.catch(function () {}); }
+        } else if (!v.paused) v.pause();
+      });
     };
     var show = function (i) {
       on = i; var p = ph[i], g = function (k) { return p.getAttribute("data-" + k); };
@@ -45,7 +57,7 @@
     var wait = function () {
       clearTimeout(timer);
       if (paused || !seen || hover || document.hidden) return;
-      timer = setTimeout(function () { go(Math.round(to) + 1); }, 3200);
+      timer = setTimeout(function () { go(Math.round(to) + 1); }, 7000);
     };
     var hold = function (v) { paused = v; hx.classList.toggle("paused", v); $(".now-n").setAttribute("aria-live", v ? "polite" : "off"); pp.setAttribute("aria-label", v ? "Play" : "Pause"); wait(); };
     var user = function () { if (!used) { used = true; track("cta_click", "hero_browse"); } if (!paused) hold(true); };
@@ -78,8 +90,8 @@
     pp.addEventListener("click", function () { hold(!paused); });
     hx.addEventListener("pointerover", function (e) { if (e.pointerType === "mouse") { var h = !!e.target.closest(".arc,.now"); if (h !== hover) { hover = h; wait(); } } });
     hx.addEventListener("pointerleave", function () { hover = false; wait(); });
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; wait(); }, { threshold: .15 }).observe(hx);
-    document.addEventListener("visibilitychange", wait);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; wait(); films(); }, { threshold: .15 }).observe(hx);
+    document.addEventListener("visibilitychange", function () { wait(); films(); });
     get.addEventListener("click", function () {
       var k = $("#bKind"); if (k) k.value = get.getAttribute("data-kindof");
     });

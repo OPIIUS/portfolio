@@ -105,7 +105,7 @@ button{cursor:pointer}
 .phead .scope-row b,.phead .scope-row span,.phead .flag{color:#fff!important}
 .crumb{display:flex;gap:8px;align-items:center;font-size:15px;color:rgba(255,255,255,.8);margin-bottom:22px}
 .crumb a{text-decoration:underline;text-underline-offset:4px}
-.ph-art{position:absolute;right:32px;top:130px;display:flex;gap:26px}
+.ph-art{position:absolute;right:32px;top:130px;display:flex;align-items:flex-start;gap:26px}
 .ph-art .phone{--w:236px}
 .ph-art .phone:nth-child(1){margin-top:90px}
 @media (max-width:1180px){.ph-art{display:none}}
@@ -353,3 +353,7 @@ footer{padding:88px 0 40px;background:var(--dark);color:#fff}
   .js .rv{opacity:1;transform:none;filter:none}
   html{scroll-behavior:auto}
 }
+
+/* a recording of the real site, playing over the still picture */
+.phone>video{position:absolute;left:calc(var(--w)*.028);top:calc(var(--w)*.028);width:calc(100% - var(--w)*.056);aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:calc(var(--w)*.138);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.phone>video{display:none}}

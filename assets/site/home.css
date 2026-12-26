@@ -152,3 +152,8 @@
 }
 @media (prefers-reduced-motion:reduce){.pan{position:relative}}
 @media (max-height:520px){.pan{position:relative;min-height:0}}
+
+/* the real site, playing inside each phone in the hero row */
+.arc .phone video{position:absolute;left:calc(var(--w)*.028);top:calc(var(--w)*.028);width:calc(100% - var(--w)*.056);aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:calc(var(--w)*.138);opacity:0;transition:opacity .6s ease;pointer-events:none;background:transparent}
+.arc .phone video.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.arc .phone video{display:none}}
