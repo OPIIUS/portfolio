@@ -28,6 +28,10 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.015em}
 .hero .o-btn.brand{background:linear-gradient(180deg,#fbe3a4,#e0b04a 60%,#a5761c);color:#2a1216;box-shadow:0 12px 26px -10px #e0b04a}
 .trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:#e3cfc9;font-size:14px;font-weight:600}
 .trust span::before{content:"✦ ";color:var(--brand-2)}
+.hv{position:relative;height:520px}
+.hp{position:absolute;right:0;top:0;width:66%;height:100%;border-radius:28px}
+.hp img{object-position:center 20%}
+.hv .drape{position:absolute;left:-2%;bottom:-24px;width:62%;height:300px}
 .drape{position:relative;height:440px}
 .drape .sw{position:absolute;width:52%;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 .drape .sw:nth-child(1){left:2%;top:40px;transform:rotate(-9deg)}
@@ -110,14 +114,14 @@ body:has(.drawer) .o-badge{opacity:0;pointer-events:none}
 
 @media (max-width:900px){
   .hero-in{grid-template-columns:1fr;padding:120px 20px 120px}
-  .drape{height:360px;max-width:440px;width:100%;margin:10px auto 0}
+  .hv{height:440px;max-width:460px;width:100%;margin:10px auto 0}.hv .drape{height:240px}
   .hero .o-ring{width:120vw;right:-50vw;top:auto;bottom:-25%;transform:none}
   .grid{grid-template-columns:1fr 1fr}
   .craft,.revs,.custom{grid-template-columns:1fr}
 }
 @media (max-width:600px){
   .hero-in{padding:112px 20px 112px}
-  .drape{height:300px}
+  .hv{height:380px}.hv .drape{height:200px}
   .grid{gap:10px}
   .pc{padding:6px;border-radius:20px}
   .pc .bd{padding:10px 6px 4px}
@@ -129,13 +133,30 @@ body:has(.drawer) .o-badge{opacity:0;pointer-events:none}
   .custom .pitch,.custom form{padding:22px}
   .bagb .t{display:none}
 }
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lk{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:3/4;box-shadow:var(--sh)}
+.lk img{width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform 1s var(--out)}.lk:hover img{transform:scale(1.04)}
+.lk figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:16px;border-radius:18px;background:rgba(255,255,255,.94);display:grid;gap:2px;color:var(--ink)}
+.lk figcaption b{font-family:var(--f-head);font-size:22px;font-weight:400}.lk figcaption span{font-size:13.5px;color:var(--dim)}.lk .o-btn{margin-top:10px;height:38px;font-size:13.5px;justify-self:start}
+.guide h3,.hb h3{font-size:26px;margin-bottom:8px}
+.vc{padding:22px;margin-top:22px;display:grid;gap:14px}.vc .row2{margin-top:0}
+.helps{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hb{padding:24px}
+.pc .sw{cursor:zoom-in}
+.qv{position:fixed;inset:0;z-index:70;background:rgba(20,8,10,.55);display:grid;place-items:center;padding:16px}
+.qv .box{width:min(860px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:28px;display:grid;grid-template-columns:1fr 1fr;animation:qup .4s var(--out)}
+.qv .sw{aspect-ratio:4/5}.qv .sw svg{width:100%;height:100%;display:block}
+.qv .in{padding:26px;display:flex;flex-direction:column;gap:10px}.qv h3{font-size:30px;line-height:1.1}.qv .pr{font-size:22px;font-weight:700}
+.qv .x{position:absolute;z-index:2;margin:12px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:var(--sh);font-size:16px}
+@keyframes qup{from{transform:translateY(30px);opacity:0}}
+@media (max-width:900px){.looks{grid-template-columns:1fr 1fr}.helps{grid-template-columns:1fr}.qv .box{grid-template-columns:1fr}.qv .sw{aspect-ratio:16/10}}
+@media (max-width:600px){.looks{grid-template-columns:1fr}.lk{aspect-ratio:4/5}}
 </style>
 </head>
 <body data-sample>
 
 <nav class="o-nav" aria-label="Main">
   <a class="o-logo" href="#top"><i></i>Xuta</a>
-  <div class="o-links"><a href="#shop">Shop</a><a href="#craft">The weave</a><a href="#custom">Made to order</a><a href="#reviews">Reviews</a></div>
+  <div class="o-links"><a href="#shop">Shop</a><a href="#look">Lookbook</a><a href="#craft">The weave</a><a href="#custom">Made to order</a><a href="#visit">Visit us</a><a href="#help">Help</a></div>
   <button class="o-btn solid bagb" type="button" id="bagBtn"><span class="t">Bag</span> <em id="bagN">0</em></button>
   <button class="o-menu" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
 </nav>
@@ -150,7 +171,7 @@ body:has(.drawer) .o-badge{opacity:0;pointer-events:none}
       <div class="ctas o-st"><a class="o-btn brand" href="#shop">Shop the collection</a><a class="o-btn light" href="#custom">Get one made for you</a></div>
       <div class="trust o-st"><span>Silk Mark certified</span><span>Free shipping over ₹5,000</span><span>Easy 7-day returns</span></div>
     </div>
-    <div class="drape o-st" id="drape" aria-hidden="true"></div>
+    <div class="hv o-st"><figure class="x-photo hp"><img src="img/look-2.webp" alt="A woman in a red silk saree with a gold border" width="1000" height="1500"></figure><div class="drape" id="drape" aria-hidden="true"></div></div>
   </div>
   <a class="o-notch" href="#shop">Scroll for more <i>↓</i></a>
 </header>
@@ -163,12 +184,35 @@ body:has(.drawer) .o-badge{opacity:0;pointer-events:none}
   <p class="ship o-rv">Free shipping across India on orders over ₹5,000 · Cash on delivery and UPI accepted</p>
 </div></section>
 
+
+<section class="o-sec" id="look"><div class="o-wrap">
+  <div class="o-head"><div><span class="o-lbl o-rv">Lookbook</span><h2 class="o-h2 o-rv">How it drapes,<br><span class="f">how it shines.</span></h2></div><p class="o-lead o-rv">Styled pieces from this season. Tap "Shop this look" to see what's in stock.</p></div>
+  <div class="looks">
+    <figure class="lk o-rv"><img src="img/look-1.webp" alt="A woman in a deep purple silk saree with a gold border" loading="lazy"><figcaption><b>The wedding edit</b><span>Muga and pat, heavy gold borders</span><button class="o-btn light" type="button" data-look="Mekhela sador">Shop this look</button></figcaption></figure>
+    <figure class="lk o-rv"><img src="img/look-2.webp" alt="A woman in a red and gold silk saree" loading="lazy"><figcaption><b>Bihu reds</b><span>Bright pat silk sarees with kesh motifs</span><button class="o-btn light" type="button" data-look="Sarees">Shop this look</button></figcaption></figure>
+    <figure class="lk o-rv"><img src="img/look-3.webp" alt="A woman in a printed green dress with a dupatta" loading="lazy"><figcaption><b>Everyday soft</b><span>Eri stoles and shawls for daily wear</span><button class="o-btn light" type="button" data-look="Stoles &amp; shawls">Shop this look</button></figcaption></figure>
+  </div>
+</div></section>
+
 <section class="o-sec" id="craft"><div class="o-wrap">
   <div class="o-head"><div><span class="o-lbl o-rv">The weave</span><h2 class="o-h2 o-rv">From the silkworm<br><span class="f">to your wardrobe.</span></h2></div></div>
   <div class="craft">
     <div class="o-card step o-rv"><span class="n">1</span><h3>Golden muga silk</h3><p>Muga silk is found only in Assam. Its natural gold sheen gets brighter with every wash.</p></div>
     <div class="o-card step o-rv"><span class="n">2</span><h3>Woven by hand</h3><p>Our weavers in Sualkuchi spend up to three weeks on one mekhela sador, thread by thread.</p></div>
     <div class="o-card step o-rv"><span class="n">3</span><h3>Packed with care</h3><p>Each piece is checked, folded in cotton and shipped with its Silk Mark tag.</p></div>
+  </div>
+  <div class="x-split" style="margin-top:28px">
+    <figure class="x-photo o-rv" style="aspect-ratio:4/3"><img src="img/rack.webp" alt="Finished silk pieces hanging in the studio" loading="lazy"></figure>
+    <div class="o-rv guide"><h3>Lengths and care</h3>
+      <ul class="x-info">
+        <li><span>Mekhela (lower)</span><b>2.75 m × 1 m</b></li>
+        <li><span>Sador (drape)</span><b>2.5 m × 1.1 m</b></li>
+        <li><span>Saree</span><b>5.5 m + 0.8 m blouse piece</b></li>
+        <li><span>Stole · Shawl</span><b>2 m × 0.7 m · 2.2 m × 1.1 m</b></li>
+        <li><span>Washing</span><b>Dry clean first; mild hand wash after</b></li>
+        <li><span>Storing</span><b>Fold in cotton, refold every few months</b></li>
+      </ul>
+      <p class="x-note">Muga's gold gets brighter with every careful wash. Iron on the reverse, on low heat.</p></div>
   </div>
 </div></section>
 
@@ -200,12 +244,49 @@ body:has(.drawer) .o-badge{opacity:0;pointer-events:none}
   </div>
 </div></section>
 
+
+<section class="o-sec" id="visit"><div class="o-wrap">
+  <div class="x-split rev">
+    <figure class="x-photo o-rv" style="aspect-ratio:5/4"><img src="img/studio.webp" alt="Inside the studio: shelves of folded pieces and a long table" loading="lazy"><figcaption>The studio, Sualkuchi</figcaption></figure>
+    <div class="o-rv">
+      <span class="o-lbl">Visit or video call</span>
+      <h2>See the silk<br><span style="color:var(--dim)">before you buy.</span></h2>
+      <p>Come to the studio in Sualkuchi, or book a 15-minute video call and we'll show you the pieces in daylight, up close.</p>
+      <div class="o-card vc">
+        <div class="o-field"><label>How would you like to see it?</label><div class="x-pick" id="vWay"><button type="button" aria-pressed="true">Video call</button><button type="button" aria-pressed="false">Studio visit</button></div></div>
+        <div class="o-field"><label>Day</label><div class="x-pick" id="vDay"></div></div>
+        <div class="o-field"><label>Time</label><div class="x-pick" id="vTime"><button type="button" aria-pressed="false">11:00 am</button><button type="button" aria-pressed="false">1:00 pm</button><button type="button" aria-pressed="false">3:30 pm</button><button type="button" aria-pressed="false">6:00 pm</button></div></div>
+        <div class="row2"><div class="o-field"><label for="vName">Name</label><input id="vName" autocomplete="name" placeholder="Name"></div><div class="o-field"><label for="vPh">WhatsApp number</label><input id="vPh" type="tel" inputmode="tel" placeholder="10-digit mobile"></div></div>
+        <p class="err" id="vErr" role="alert"></p>
+        <button class="o-btn brand block" type="button" id="vGo">Book my slot</button>
+        <ul class="x-info" style="margin-top:6px"><li><span>Studio</span><b>Sualkuchi, Kamrup (sample address)</b></li><li><span>Open</span><b>Mon – Sat, 10 am – 7 pm</b></li></ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <section class="o-sec" id="reviews"><div class="o-wrap">
   <div class="o-head"><div><span class="o-lbl o-rv">Reviews</span><h2 class="o-h2 o-rv">Worn at weddings,<br><span class="f">kept for generations.</span></h2></div><p class="o-lead o-rv">Sample reviews for this demo site. Your site shows your real ones.</p></div>
+  <div class="x-score o-rv"><b>4.9</b><div><p style="font-weight:700;color:var(--brand)">★★★★★</p><p style="color:var(--dim);font-size:14px">226 reviews (sample)</p></div>
+    <div class="bars"><span>Quality <i style="--w:99%"></i></span><span>Matches the photos <i style="--w:96%"></i></span><span>Packing <i style="--w:98%"></i></span><span>Delivery <i style="--w:93%"></i></span></div></div>
   <div class="revs">
     <div class="o-card rv o-rv"><span class="st">★★★★★</span><p>The muga mekhela looked even richer in person. My mother cried when she saw it.</p><b>Sample customer</b><small>Bengaluru</small></div>
     <div class="o-card rv o-rv"><span class="st">★★★★★</span><p>They sent me a sketch on WhatsApp before weaving. It came out exactly like we planned.</p><b>Sample customer</b><small>Guwahati</small></div>
     <div class="o-card rv o-rv"><span class="st">★★★★★</span><p>Ordered an eri stole for Delhi winters. Soft, warm and beautifully packed.</p><b>Sample customer</b><small>New Delhi</small></div>
+  </div>
+</div></section>
+
+<section class="o-sec" id="help"><div class="o-wrap">
+  <div class="o-head"><div><span class="o-lbl o-rv">Help</span><h2 class="o-h2 o-rv">Shipping, returns<br><span class="f">and everything else.</span></h2></div></div>
+  <div class="helps">
+    <div class="o-card hb o-rv"><h3>Shipping</h3><ul class="x-info"><li><span>Assam &amp; Northeast</span><b>2–4 days</b></li><li><span>Rest of India</span><b>4–7 days</b></li><li><span>Over ₹5,000</span><b>Free shipping</b></li><li><span>Below ₹5,000</span><b>₹150</b></li><li><span>Abroad</span><b>On request, by courier</b></li></ul></div>
+    <div class="o-card hb o-rv"><h3>Returns</h3><ul class="x-info"><li><span>Return window</span><b>7 days from delivery</b></li><li><span>Condition</span><b>Unworn, with the Silk Mark tag</b></li><li><span>Refund</span><b>Within 5 days of pickup</b></li><li><span>Made to order</span><b>Not returnable</b></li></ul></div>
+  </div>
+  <div class="x-faq" style="margin-top:22px">
+    <details class="o-rv"><summary>How do I know it is real muga silk?</summary><p>Every piece carries the Silk Mark tag from the Silk Mark Organisation of India. Real muga has a natural gold sheen without dye, and it gets brighter with washing.</p></details>
+    <details class="o-rv"><summary>Will the colour look the same as on screen?</summary><p>We photograph in daylight, but screens differ. If you want to be sure, book a video call and we'll show you the piece next to a window.</p></details>
+    <details class="o-rv"><summary>Can I get the blouse stitched?</summary><p>Yes. Send your measurements after ordering and our tailor stitches it for ₹900, adding 4–5 days to delivery.</p></details>
+    <details class="o-rv"><summary>Do you take bulk or wedding orders?</summary><p>Yes, for families and events. Use the made-to-order form and tell us how many pieces you need; we'll plan the weaving with you.</p></details>
   </div>
 </div></section>
 </main>
@@ -214,7 +295,7 @@ body:has(.drawer) .o-badge{opacity:0;pointer-events:none}
   <div class="cols">
     <div><a class="o-logo" href="#top"><i></i>Xuta Handloom Studio</a><p style="margin-top:12px;color:var(--dim)">Hand-woven Assam silk from Sualkuchi. A sample store site.</p></div>
     <div><h4>Shop</h4><p><a href="#shop">Collection</a></p><p><a href="#custom">Made to order</a></p></div>
-    <div><h4>Help</h4><p><a href="#craft">About the silk</a></p><p><a href="#reviews">Reviews</a></p></div>
+    <div><h4>Help</h4><p><a href="#craft">Lengths &amp; care</a></p><p><a href="#help">Shipping &amp; returns</a></p><p><a href="#visit">Visit the studio</a></p></div>
     <div><h4>Made by</h4><p><a class="o-made" href="https://opiius.online/" target="_blank" rel="noopener"><img src="/assets/site/logo/opiius-mark.svg" alt="">OPIIUS</a></p><p><a href="https://opiius.online/#book" target="_blank" rel="noopener">Get a site like this →</a></p></div>
   </div>
   <div class="fb"><span>© Xuta Handloom Studio (sample)</span><span>Website by OPIIUS</span></div>
@@ -308,6 +389,24 @@ body:has(.drawer) .o-badge{opacity:0;pointer-events:none}
     O.confirm("Request sent","A weaver will WhatsApp you a sketch within a day.","Ref: "+O.ref("XC")+"\n"+$("#cPiece").value+" in "+$("#cSilk").value+"\nFor: "+$("#cFor").value+" · needed by "+dt+($("#cIdea").value.trim()?"\nIdea: "+$("#cIdea").value.trim():""));
     this.reset()});
 
+  /* lookbook: jump to the collection, filtered */
+  $$("[data-look]").forEach(function(b){b.addEventListener("click",function(){var c=$$("#chips .chip").filter(function(x){return x.dataset.cat===b.dataset.look})[0];if(c)c.click();$("#shop").scrollIntoView({behavior:"smooth"})})});
+  /* product detail on tap */
+  var INFO={"Mekhela sador":["Mekhela 2.75 m, sador 2.5 m","About 3 weeks on the loom"],"Sarees":["5.5 m with 0.8 m blouse piece","About 2 weeks on the loom"],"Stoles & shawls":["Stole 2 m · shawl 2.2 m","About 5 days on the loom"],"Gamosa & home":["Gamosa 1.5 m · runner 1.8 m","2 to 4 days on the loom"]};
+  document.addEventListener("click",function(e){var sw=e.target.closest(".pc .sw");if(!sw)return;var x=find(sw.parentNode.querySelector("h3").textContent),inf=INFO[x.c]||["",""];
+    var q=document.createElement("div");q.className="qv";q.setAttribute("role","dialog");q.setAttribute("aria-modal","true");q.setAttribute("aria-label",x.n);
+    var sim=P.filter(function(y){return y.c===x.c&&y.n!==x.n})[0];
+    q.innerHTML='<div class="box"><div style="position:relative"><button class="x" type="button" aria-label="Close">✕</button><div class="sw">'+art(x)+'</div></div><div class="in"><span class="o-lbl">'+x.c+'</span><h3>'+x.n+'</h3><p class="pr">'+O.inr(x.p)+'</p>'+
+      '<ul class="x-info"><li><span>Fabric</span><b>'+x.f+'</b></li><li><span>Size</span><b>'+inf[0]+'</b></li><li><span>Weaving</span><b>'+inf[1]+'</b></li><li><span>Care</span><b>Dry clean first</b></li><li><span>Ships</span><b>In 2 days · free over ₹5,000</b></li></ul>'+
+      '<button class="o-btn brand block" type="button" data-add="'+x.n+'" data-close>Add to bag</button>'+(sim?'<p class="x-note">You may also like: <b>'+sim.n+'</b>, '+O.inr(sim.p)+'</p>':'')+'</div></div>';
+    var close=function(){q.remove()};q.addEventListener("click",function(ev){if(ev.target===q||ev.target.closest(".x")||ev.target.closest("[data-close]"))setTimeout(close,0)});document.body.appendChild(q);$(".x",q).focus()});
+  /* video call or studio visit */
+  (function(){var d=new Date(),out=[];for(var i=1;out.length<6;i++){var x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()!==0)out.push(x)}
+    $("#vDay").innerHTML=out.map(function(x,i){return '<button type="button" aria-pressed="'+(i===0)+'">'+x.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})+'</button>'}).join("");
+    ["#vWay","#vDay","#vTime"].forEach(function(id){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$$(id+" button").forEach(function(y){y.setAttribute("aria-pressed",y===b)})})});
+    $("#vGo").addEventListener("click",function(){var er=$("#vErr"),t=$("#vTime [aria-pressed=true]"),ph=$("#vPh").value.replace(/\D/g,"");
+      if(!t){er.textContent="Please pick a time.";return}if(!$("#vName").value.trim()){er.textContent="Please add your name.";return}if(ph.length<10){er.textContent="Please add a 10-digit WhatsApp number.";return}er.textContent="";
+      var w=$("#vWay [aria-pressed=true]").textContent;O.confirm(w==="Video call"?"Video call booked":"Visit booked",w==="Video call"?"We'll WhatsApp you a video call link 10 minutes before.":"We'll keep the pieces you like ready on the table.","Ref: "+O.ref("XV")+"\n"+w+"\n"+$("#vDay [aria-pressed=true]").textContent+" at "+t.textContent)})})();
   render();
 })();
 </script>

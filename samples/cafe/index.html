@@ -72,6 +72,24 @@ body:has(.bar.show) .o-badge,body:has(.drawer) .o-badge{opacity:0;pointer-events
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .pin{position:absolute;left:55%;top:45%;transform:translate(-50%,-100%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:var(--sh2)}
 .pin::after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.hph{position:relative;justify-self:center;width:100%;max-width:520px;aspect-ratio:1/1.02}
+.hph .big{position:absolute;inset:0 12% 14% 0;border-radius:28px}
+.hph .small{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:1;border-radius:24px;border:6px solid var(--paper)}
+.hph .rate{position:absolute;left:-14px;bottom:8%;padding:12px 16px;border-radius:18px;background:#fff;box-shadow:var(--sh2);display:grid}
+.hph .rate b{font-size:22px}.hph .rate span{font-size:12.5px;color:var(--dim);font-weight:600}
+.sp .ph{width:96px;height:96px;border-radius:20px;overflow:hidden}.sp .ph img{width:100%;height:100%;object-fit:cover}
+.tb{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}
+.tbf{padding:26px;display:grid;gap:16px}.tbp{min-height:420px}
+.ck{padding:22px;margin-top:22px;display:grid;gap:12px}.ck .row2{margin-top:0}
+.egg{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14.5px}.egg input{width:18px;height:18px}
+.sto .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.sto .nums div{padding:14px;border-radius:16px;background:#fff}.sto .nums b{display:block;font-family:var(--f-head);font-size:28px}.sto .nums span{font-size:13px;color:var(--dim)}
+.ev{flex-wrap:wrap}.ev>div{flex:1;min-width:160px}.evb{height:38px;font-size:13.5px}
+.revs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rv{padding:22px}.rv .st{color:var(--brand);font-weight:700}.rv p{margin-top:8px}.rv b{display:block;margin-top:14px}.rv small{color:var(--dim)}
+.vbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:900px){.tb{grid-template-columns:1fr}.tbp{min-height:260px}.revs{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.revs{grid-template-columns:1fr}.hph{max-width:360px}}
 @media (max-width:900px){.hero-in{grid-template-columns:1fr;padding:120px 20px 120px}.cup{width:min(260px,70%)}.specials,.story,.visit{grid-template-columns:1fr}.menu{grid-template-columns:1fr}.hero .o-ring{width:120vw;right:-60vw;top:auto;bottom:-20%;transform:none}}
 @media (max-width:600px){.row2{grid-template-columns:1fr}.sp{grid-template-columns:72px 1fr}.sp .ic{width:72px;height:72px}}
 </style>
@@ -79,7 +97,7 @@ body:has(.bar.show) .o-badge,body:has(.drawer) .o-badge{opacity:0;pointer-events
 <body data-sample>
 <nav class="o-nav" aria-label="Main">
   <a class="o-logo" href="#top"><i></i>Brew &amp; Bloom</a>
-  <div class="o-links"><a href="#specials">Specials</a><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Visit</a></div>
+  <div class="o-links"><a href="#menu">Menu</a><a href="#table">Book a table</a><a href="#cakes">Cakes</a><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a></div>
   <a class="o-btn solid" href="#menu">Order now</a>
   <button class="o-menu" type="button" aria-label="Menu"><span></span></button>
 </nav>
@@ -94,20 +112,10 @@ body:has(.bar.show) .o-badge,body:has(.drawer) .o-badge{opacity:0;pointer-events
       <div class="ctas o-st"><a class="o-btn brand" href="#menu">Order for pickup</a><a class="o-btn light" href="#specials">Today's specials</a></div>
       <p class="open o-st" id="open">Open now · until 10 pm</p>
     </div>
-    <div class="cup o-st" aria-hidden="true">
-      <svg viewBox="0 0 320 320">
-        <g class="steam"><path d="M120 92 q-14 -22 0 -44 q14 -22 0 -44"/><path d="M160 92 q-14 -22 0 -44 q14 -22 0 -44"/><path d="M200 92 q-14 -22 0 -44 q14 -22 0 -44"/></g>
-        <ellipse cx="160" cy="286" rx="132" ry="22" fill="#000" opacity=".12"/>
-        <ellipse cx="160" cy="268" rx="128" ry="26" fill="#fffaf3"/>
-        <ellipse cx="160" cy="262" rx="104" ry="16" fill="#efe0cd"/>
-        <path d="M70 110 h180 v80 a90 76 0 0 1 -180 0z" fill="#fffaf3"/>
-        <path d="M250 128 a38 38 0 0 1 0 76" fill="none" stroke="#fffaf3" stroke-width="18"/>
-        <ellipse cx="160" cy="110" rx="90" ry="20" fill="#3b1d0f"/>
-        <ellipse cx="160" cy="110" rx="78" ry="14" fill="#7a3f1d"/>
-        <path d="M160 100 c-16 6 -16 14 0 18 c16 -4 16 -12 0 -18z" fill="#ffd9ad" opacity=".9"/>
-        <path d="M130 112 q30 12 60 0" fill="none" stroke="#ffd9ad" stroke-width="4" opacity=".7"/>
-        <rect x="88" y="160" width="144" height="8" rx="4" fill="#c8692b" opacity=".85"/>
-      </svg>
+    <div class="hph o-st">
+      <figure class="x-photo big"><img src="img/hero.webp" width="1600" height="1067" alt="Inside Brew &amp; Bloom: plants, wooden tables and morning light"></figure>
+      <figure class="x-photo small"><img src="img/latte.webp" width="900" height="900" alt="A cappuccino with latte art"></figure>
+      <div class="rate"><b>4.8 ★</b><span>312 reviews (sample)</span></div>
     </div>
   </div>
   <a class="o-notch" href="#specials">Scroll for more <i>↓</i></a>
@@ -125,17 +133,98 @@ body:has(.bar.show) .o-badge,body:has(.drawer) .o-badge{opacity:0;pointer-events
   <div class="menu" id="menuList"></div>
 </div></section>
 
+
+<section class="o-sec" id="table"><div class="o-wrap">
+  <div class="o-head"><div><span class="o-lbl o-rv">Book a table</span><h2 class="o-h2 o-rv">Save your corner,<br><span class="f">we'll save the cake.</span></h2></div><p class="o-lead o-rv">Pick a day, a time and where you'd like to sit. Greyed-out times are already full.</p></div>
+  <div class="tb">
+    <div class="o-card tbf o-rv">
+      <div class="o-field"><label>Day</label><div class="x-pick" id="tDays"></div></div>
+      <div class="o-field"><label>Time</label><div class="x-pick" id="tTimes"></div></div>
+      <div class="row2">
+        <div class="o-field"><label for="tGuests">Guests</label><select id="tGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8 (long table)</option></select></div>
+        <div class="o-field"><label>Seating</label><div class="x-pick" id="tSeat"><button type="button" aria-pressed="true">Indoors</button><button type="button" aria-pressed="false">Garden</button><button type="button" aria-pressed="false">Window bar</button></div></div>
+      </div>
+      <div class="row2">
+        <div class="o-field"><label for="tName">Your name</label><input id="tName" autocomplete="name" placeholder="Name"></div>
+        <div class="o-field"><label for="tPhone">WhatsApp number</label><input id="tPhone" type="tel" inputmode="tel" placeholder="10-digit mobile"></div>
+      </div>
+      <div class="o-field"><label for="tNote">Anything we should know? <small style="font-weight:500;color:var(--dim)">(optional)</small></label><input id="tNote" placeholder="Birthday, high chair, wheelchair access…"></div>
+      <p class="err" id="tErr" role="alert"></p>
+      <button class="o-btn brand block" type="button" id="tGo">Reserve my table</button>
+    </div>
+    <figure class="x-photo tbp o-rv"><img src="img/garden.webp" alt="The garden seating at Brew &amp; Bloom" loading="lazy"><figcaption>The garden, best before 11 am</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="o-sec" id="cakes"><div class="o-wrap">
+  <div class="x-split">
+    <figure class="x-photo o-rv" style="aspect-ratio:4/5"><img src="img/cake.webp" alt="A chocolate celebration cake with piped frosting" loading="lazy"></figure>
+    <div class="o-rv">
+      <span class="o-lbl">Cakes to order</span>
+      <h2>Birthdays, anniversaries,<br><span style="color:var(--dim)">or just Tuesday.</span></h2>
+      <p>Order a whole cake two days ahead. We write your message on top and you pick it up fresh, or we send it with a local rider.</p>
+      <div class="o-card ck">
+        <div class="row2">
+          <div class="o-field"><label for="kFl">Flavour</label><select id="kFl"><option data-p="0">Chocolate fudge</option><option data-p="100">Blueberry cheesecake</option><option data-p="0">Vanilla bean &amp; berries</option><option data-p="150">Coffee walnut</option><option data-p="100">Assam tea &amp; orange</option></select></div>
+          <div class="o-field"><label for="kSz">Size</label><select id="kSz"><option data-p="650">Half kg · serves 4–6</option><option data-p="1200" selected>1 kg · serves 8–10</option><option data-p="2200">2 kg · serves 18–20</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="o-field"><label for="kDt">Pickup date</label><input id="kDt" type="date"></div>
+          <div class="o-field"><label for="kMsg">Message on the cake</label><input id="kMsg" maxlength="30" placeholder="Happy birthday, Ria!"></div>
+        </div>
+        <label class="egg"><input type="checkbox" id="kEgg"> Make it eggless (+₹100)</label>
+        <div class="row2">
+          <div class="o-field"><label for="kName">Your name</label><input id="kName" autocomplete="name" placeholder="Name"></div>
+          <div class="o-field"><label for="kPh">WhatsApp number</label><input id="kPh" type="tel" inputmode="tel" placeholder="10-digit mobile"></div>
+        </div>
+        <p class="err" id="kErr" role="alert"></p>
+        <button class="o-btn brand block" type="button" id="kGo">Order cake · <span id="kTot">₹1,200</span></button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <section class="o-sec" id="story"><div class="o-wrap">
   <div class="story">
-    <div class="o-card o-rv"><span class="o-lbl">Our story</span><h2 class="o-h2" style="font-size:clamp(32px,4vw,48px)">Two friends,<br><span class="f">one espresso machine.</span></h2>
-      <p>Brew &amp; Bloom started as a weekend coffee cart and grew into the café you see today. We roast with beans from farms in Meghalaya and Arunachal, and bake everything in our own kitchen.</p>
-      <p>This is a sample story for a demo site. Your site tells yours.</p></div>
+    <div class="o-card o-rv sto"><figure class="x-photo" style="aspect-ratio:16/10;border-radius:18px"><img src="img/barista.webp" alt="A pour-over being brewed at the bar" loading="lazy"></figure>
+      <span class="o-lbl" style="margin-top:20px">Our story</span><h2 class="o-h2" style="font-size:clamp(32px,4vw,48px)">Two friends,<br><span class="f">one espresso machine.</span></h2>
+      <p>Brew &amp; Bloom started in 2019 as a weekend coffee cart outside the Zoo Road market. Today we roast beans from three farms in Meghalaya and Arunachal, and bake everything in our own kitchen before 8 am.</p>
+      <div class="nums"><div><b>3</b><span>partner farms</span></div><div><b>40</b><span>seats, plus garden</span></div><div><b>6 am</b><span>ovens on</span></div></div>
+      <p class="x-note">A sample story for a demo site. Your site tells yours.</p></div>
     <div class="o-card o-rv" style="padding:28px"><span class="o-lbl">This week</span>
       <div class="evs" style="margin-top:16px">
-        <div class="ev"><b>FRI<br>7 PM</b><div><span>Open mic night</span><small>Music, poetry and stand-up. Sign up at the counter.</small></div></div>
-        <div class="ev"><b>SAT<br>4 PM</b><div><span>Latte art workshop</span><small>₹499 · includes two drinks</small></div></div>
-        <div class="ev"><b>SUN<br>9 AM</b><div><span>Slow Sunday brunch</span><small>Brunch menu until 1 pm</small></div></div>
-      </div></div>
+        <div class="ev"><b>FRI<br>7 PM</b><div><span>Open mic night</span><small>Music, poetry and stand-up. Free entry.</small></div><button class="o-btn light evb" type="button" data-ev="Open mic night, Friday 7 pm">Save a spot</button></div>
+        <div class="ev"><b>SAT<br>4 PM</b><div><span>Latte art workshop</span><small>₹499 · includes two drinks · 8 places</small></div><button class="o-btn light evb" type="button" data-ev="Latte art workshop, Saturday 4 pm (₹499)">Save a spot</button></div>
+        <div class="ev"><b>SUN<br>9 AM</b><div><span>Slow Sunday brunch</span><small>Brunch menu until 1 pm</small></div><button class="o-btn light evb" type="button" data-ev="Sunday brunch, 9 am">Save a spot</button></div>
+      </div><figure class="x-photo" style="margin-top:16px;aspect-ratio:16/10;border-radius:18px"><img src="img/crowd.webp" alt="A full house on a Saturday afternoon" loading="lazy"></figure></div>
+  </div>
+</div></section>
+
+
+<section class="o-sec" id="gallery"><div class="o-wrap">
+  <div class="o-head"><div><span class="o-lbl o-rv">Gallery</span><h2 class="o-h2 o-rv">A look inside,<br><span class="f">before you visit.</span></h2></div><p class="o-lead o-rv">Tap any photo to see it bigger.</p></div>
+  <div class="x-gal o-rv">
+    <figure><img src="img/bar.webp" alt="The coffee bar with hanging lights" loading="lazy"><figcaption>The bar</figcaption></figure>
+    <figure><img src="img/brunch.webp" alt="A table full of brunch plates" loading="lazy"><figcaption>Sunday brunch</figcaption></figure>
+    <figure><img src="img/cheers.webp" alt="Three lattes raised together" loading="lazy"><figcaption>Coffee with friends</figcaption></figure>
+    <figure><img src="img/crowd.webp" alt="A busy afternoon in the café" loading="lazy"><figcaption>Saturday afternoon</figcaption></figure>
+    <figure><img src="img/brownie.webp" alt="Chocolate brownies with sauce" loading="lazy"><figcaption>Fudge brownies</figcaption></figure>
+    <figure><img src="img/beans.webp" alt="Coffee beans and espresso on a wooden board" loading="lazy"><figcaption>Beans from Meghalaya</figcaption></figure>
+    <figure><img src="img/pancakes.webp" alt="A stack of pancakes with blueberries and banana" loading="lazy"><figcaption>Pancake stack</figcaption></figure>
+    <figure><img src="img/cafe-sign.webp" alt="The lit café sign above the counter" loading="lazy"><figcaption>Evenings</figcaption></figure>
+    <figure><img src="img/hero.webp" alt="Tables by the window" loading="lazy"><figcaption>Window tables</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="o-sec" id="reviews"><div class="o-wrap">
+  <div class="o-head"><div><span class="o-lbl o-rv">Reviews</span><h2 class="o-h2 o-rv">People come for coffee,<br><span class="f">and come back for us.</span></h2></div><p class="o-lead o-rv">Sample reviews for this demo site. On your site, these come from your real Google reviews.</p></div>
+  <div class="x-score o-rv"><b>4.8</b><div><p style="font-weight:700">★★★★★</p><p style="color:var(--dim);font-size:14px">312 reviews (sample)</p></div>
+    <div class="bars"><span>5 ★ <i style="--w:84%"></i></span><span>4 ★ <i style="--w:12%"></i></span><span>3 ★ <i style="--w:3%"></i></span><span>1–2 ★ <i style="--w:1%"></i></span></div></div>
+  <div class="revs">
+    <div class="o-card rv o-rv"><p class="st">★★★★★</p><p>The best cappuccino in Guwahati, and the cheesecake sells out by four for a reason.</p><b>Sample guest</b><small>Google review</small></div>
+    <div class="o-card rv o-rv"><p class="st">★★★★★</p><p>Ordered ahead on the website, walked in, coffee was ready. No queue on a Monday morning.</p><b>Sample guest</b><small>Google review</small></div>
+    <div class="o-card rv o-rv"><p class="st">★★★★★</p><p>Booked the garden for my mother's birthday and they had the cake with her name ready at the table.</p><b>Sample guest</b><small>Google review</small></div>
+    <div class="o-card rv o-rv"><p class="st">★★★★☆</p><p>Lovely place to work for a few hours. Good Wi-Fi, plenty of plugs, friendly staff.</p><b>Sample guest</b><small>Google review</small></div>
   </div>
 </div></section>
 
@@ -144,11 +233,22 @@ body:has(.bar.show) .o-badge,body:has(.drawer) .o-badge{opacity:0;pointer-events
   <div class="visit">
     <div class="o-card hours o-rv"><h3 style="font-size:26px">Opening hours</h3>
       <ul><li><span>Monday – Friday</span><b>8 am – 10 pm</b></li><li><span>Saturday</span><b>8 am – 11 pm</b></li><li><span>Sunday</span><b>9 am – 10 pm</b></li></ul>
-      <p style="color:var(--dim);margin-top:16px">Zoo Road, Guwahati, Assam (sample address)</p></div>
+      <p style="color:var(--dim);margin-top:16px">Zoo Road, Guwahati, Assam (sample address)</p><ul class="x-info" style="margin-top:10px"><li><span>Parking</span><b>4 cars + scooters</b></li><li><span>Wi-Fi</span><b>Free, ask at the counter</b></li><li><span>Pets</span><b>Welcome in the garden</b></li></ul><div class="vbtn"><a class="o-btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=Zoo+Road+Guwahati" target="_blank" rel="noopener">Get directions</a><button class="o-btn light" type="button" id="callB">Call the café</button></div></div>
     <div class="map o-rv" aria-label="Map illustration">
       <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice"><rect width="600" height="320" fill="#efe3d3"/><path d="M0 200 C150 170 300 230 600 180" stroke="#fff" stroke-width="26" fill="none"/><path d="M330 0 C320 110 350 210 320 320" stroke="#fff" stroke-width="20" fill="none"/><path d="M0 80 L600 60" stroke="#fff" stroke-width="12"/><rect x="60" y="100" width="90" height="60" rx="8" fill="#e2d2bd"/><rect x="420" y="210" width="120" height="70" rx="8" fill="#e2d2bd"/><circle cx="480" cy="110" r="40" fill="#d6e6c8"/></svg>
       <span class="pin">☕ Brew &amp; Bloom</span>
     </div>
+  </div>
+</div></section>
+
+<section class="o-sec" id="faq"><div class="o-wrap">
+  <div class="o-head"><div><span class="o-lbl o-rv">Good to know</span><h2 class="o-h2 o-rv">Questions we<br><span class="f">get every day.</span></h2></div></div>
+  <div class="x-faq">
+    <details class="o-rv"><summary>Do you have vegan or gluten-free options?</summary><p>Yes. Oat and almond milk for every drink, a vegan brownie every day, and gluten-free orange cake on weekends. Ask at the counter about allergens.</p></details>
+    <details class="o-rv"><summary>Can I work from the café?</summary><p>Of course. Wi-Fi is free and most tables have a plug nearby. On weekends between 11 am and 3 pm we ask laptops to move to the window bar.</p></details>
+    <details class="o-rv"><summary>How far ahead should I order a cake?</summary><p>Two days for most cakes, three for 2 kg cakes or custom designs. You pay half when you order and the rest on pickup.</p></details>
+    <details class="o-rv"><summary>Do you host private events?</summary><p>The garden seats 20 and can be booked for birthdays and small get-togethers on weekday evenings. Message us with the date and number of guests.</p></details>
+    <details class="o-rv"><summary>Do you deliver?</summary><p>Within 5 km through a local rider for orders over ₹500, or order ahead on this page and pick it up without waiting.</p></details>
   </div>
 </div></section>
 </main>
@@ -158,8 +258,8 @@ body:has(.bar.show) .o-badge,body:has(.drawer) .o-badge{opacity:0;pointer-events
 <footer class="o-foot"><div class="o-wrap">
   <div class="cols">
     <div><a class="o-logo" href="#top"><i></i>Brew &amp; Bloom Café</a><p style="margin-top:12px;color:var(--dim)">Coffee, bakes and good company in Guwahati. A sample café site.</p></div>
-    <div><h4>Eat</h4><p><a href="#menu">Menu</a></p><p><a href="#specials">Specials</a></p></div>
-    <div><h4>Visit</h4><p><a href="#visit">Hours &amp; location</a></p><p><a href="#story">Events</a></p></div>
+    <div><h4>Eat</h4><p><a href="#menu">Menu</a></p><p><a href="#table">Book a table</a></p><p><a href="#cakes">Cakes to order</a></p></div>
+    <div><h4>Visit</h4><p><a href="#visit">Hours &amp; location</a></p><p><a href="#story">Events</a></p><p><a href="#faq">Questions</a></p></div>
     <div><h4>Made by</h4><p><a class="o-made" href="https://opiius.online/" target="_blank" rel="noopener"><img src="/assets/site/logo/opiius-mark.svg" alt="">OPIIUS</a></p><p><a href="https://opiius.online/#book" target="_blank" rel="noopener">Get a site like this →</a></p></div>
   </div>
   <div class="fb"><span>© Brew &amp; Bloom Café (sample)</span><span>Website by OPIIUS</span></div>
@@ -190,10 +290,10 @@ body:has(.bar.show) .o-badge,body:has(.drawer) .o-badge{opacity:0;pointer-events
     {c:"Bites",n:"Smoked chicken sandwich",d:"Sourdough, greens, house mayo",p:280,i:"sandwich"},
     {c:"Bites",n:"Veg pesto sandwich",d:"Grilled veggies, basil pesto",p:240,i:"sandwich"},
     {c:"Bites",n:"Brunch bowl",d:"Eggs, toast, sausages, hash brown",p:320,i:"bowl"}];
-  var SPEC=[{n:"Orange cheesecake",d:"Made with Khasi mandarins",p:280,i:"cake"},{n:"Cold brew tonic",d:"Cold brew, tonic, orange peel",p:210,i:"cup"},{n:"Almond croissant",d:"Twice-baked, almond cream",p:190,i:"croissant"}];
+  var SPEC=[{n:"Blueberry cheesecake",d:"Baked cheesecake, berry compote",p:280,i:"cake",img:"cheesecake"},{n:"Iced caramel cold brew",d:"18-hour cold brew, house caramel, milk",p:210,i:"cup",img:"coldbrew"},{n:"Butter croissant, warm",d:"Laminated by hand, out at 8 am",p:150,i:"croissant",img:"croissant"}];
   var cart={},all=MENU.concat(SPEC.map(function(s){return {c:"Special",n:s.n,d:s.d,p:s.p,i:s.i}}));
   var find=function(n){return all.filter(function(x){return x.n===n})[0]};
-  $("#specialsList").innerHTML=SPEC.map(function(s){return '<div class="sp o-rv"><div class="ic">'+IC[s.i]+'</div><div><h3>'+s.n+'</h3><p>'+s.d+'</p><b>'+O.inr(s.p)+'</b><button class="o-btn solid" style="height:38px;margin-top:10px;font-size:13.5px" type="button" data-add="'+s.n+'">Add to order</button></div></div>'}).join("");
+  $("#specialsList").innerHTML=SPEC.map(function(s){return '<div class="sp o-rv"><div class="ph"><img src="img/'+s.img+'.webp" alt="'+s.n+'" loading="lazy"></div><div><h3>'+s.n+'</h3><p>'+s.d+'</p><b>'+O.inr(s.p)+'</b><button class="o-btn solid" style="height:38px;margin-top:10px;font-size:13.5px" type="button" data-add="'+s.n+'">Add to order</button></div></div>'}).join("");
   O.reveal(document.getElementById("specialsList"));
   var cats=["Coffee","Tea & more","Bakes","Bites"],cur="Coffee";
   $("#tabs").innerHTML=cats.map(function(c){return '<button class="tab" role="tab" type="button" aria-selected="'+(c===cur)+'">'+c+'</button>'}).join("");
@@ -221,6 +321,38 @@ body:has(.bar.show) .o-badge,body:has(.drawer) .o-badge{opacity:0;pointer-events
       dr.remove();cart={};update();O.confirm("Order placed","We'll have it ready for pickup. Pay at the counter or by UPI.",sum)})}
   $("#viewCart").addEventListener("click",openCart);
   var h=new Date().getHours();$("#open").textContent=h>=8&&h<22?"Open now · until 10 pm":"Closed now · opens at 8 am";
+
+  /* book a table: next 7 days, some times already full (sample) */
+  (function(){
+    var days=[],d=new Date();for(var i=0;i<7;i++){var x=new Date(d);x.setDate(d.getDate()+i);days.push(x)}
+    var TIMES=["8:30 am","10:00 am","11:30 am","1:00 pm","3:00 pm","5:00 pm","7:00 pm","8:30 pm"],dsel=0,tsel=null;
+    var lbl=function(x,i){return i===0?"Today":i===1?"Tomorrow":x.toLocaleDateString("en-IN",{weekday:"short",day:"numeric"})};
+    $("#tDays").innerHTML=days.map(function(x,i){return '<button type="button" aria-pressed="'+(i===0)+'" data-i="'+i+'">'+lbl(x,i)+'</button>'}).join("");
+    function full(t){var day=days[dsel].getDay(),k=(dsel*3+TIMES.indexOf(t))%5;return (day===0||day===6)&&(t==="11:30 am"||t==="1:00 pm")||k===2&&t!=="8:30 am"}
+    function past(t){if(dsel)return false;var m=t.match(/(\d+):(\d+) (am|pm)/),h=+m[1]%12+(m[3]==="pm"?12:0);return h*60+ +m[2]<new Date().getHours()*60+new Date().getMinutes()+30}
+    function times(){$("#tTimes").innerHTML=TIMES.map(function(t){var off=full(t)||past(t);return '<button type="button" aria-pressed="'+(t===tsel&&!off)+'"'+(off?' disabled title="Full"':'')+'>'+t+'</button>'}).join("");if(tsel&&(full(tsel)||past(tsel)))tsel=null}
+    times();
+    $("#tDays").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dsel=+b.dataset.i;$$("#tDays button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});times()});
+    $("#tTimes").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;tsel=b.textContent;$$("#tTimes button").forEach(function(x){x.setAttribute("aria-pressed",x===b)})});
+    $("#tSeat").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$$("#tSeat button").forEach(function(x){x.setAttribute("aria-pressed",x===b)})});
+    $("#tGo").addEventListener("click",function(){var er=$("#tErr"),ph=$("#tPhone").value.replace(/\D/g,"");
+      if(!tsel){er.textContent="Please pick a time.";return}if(!$("#tName").value.trim()){er.textContent="Please add your name.";return}
+      if(!/^[6-9]\d{9}$/.test(ph.slice(-10))){er.textContent="Please add a 10-digit WhatsApp number.";return}er.textContent="";
+      var seat=$("#tSeat [aria-pressed=true]").textContent,note=$("#tNote").value.trim();
+      O.confirm("Table reserved","We'll hold it for 15 minutes past your time.","Ref: "+O.ref("BT")+"\n"+lbl(days[dsel],dsel)+", "+days[dsel].toLocaleDateString("en-IN",{day:"numeric",month:"short"})+" at "+tsel+"\n"+$("#tGuests").value+" guests · "+seat+(note?"\nNote: "+note:""))});
+  })();
+  /* cakes: live price, two days' notice */
+  (function(){
+    var iso=function(x){return x.toISOString().slice(0,10)},m=new Date();m.setDate(m.getDate()+2);$("#kDt").min=iso(m);$("#kDt").value=iso(m);
+    function price(){var f=$("#kFl").selectedOptions[0],z=$("#kSz").selectedOptions[0],t=+z.dataset.p+ +f.dataset.p*(z.dataset.p>1500?2:1)+($("#kEgg").checked?100:0);$("#kTot").textContent=O.inr(t);return t}
+    ["#kFl","#kSz","#kEgg"].forEach(function(q){$(q).addEventListener("input",price)});price();
+    $("#kGo").addEventListener("click",function(){var er=$("#kErr"),ph=$("#kPh").value.replace(/\D/g,"");
+      if(!$("#kDt").value||$("#kDt").value<$("#kDt").min){er.textContent="Cakes need two days' notice. Please pick a later date.";return}
+      if(!$("#kName").value.trim()){er.textContent="Please add your name.";return}if(!/^[6-9]\d{9}$/.test(ph.slice(-10))){er.textContent="Please add a 10-digit WhatsApp number.";return}er.textContent="";
+      var t=price();O.confirm("Cake ordered","Pay half now by UPI to confirm; the rest on pickup.","Ref: "+O.ref("BC")+"\n"+$("#kFl").value+", "+$("#kSz").value.split(" ·")[0]+($("#kEgg").checked?", eggless":"")+"\nMessage: "+($("#kMsg").value.trim()||"none")+"\nPickup: "+new Date($("#kDt").value).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})+"\nTotal: "+O.inr(t)+" (advance "+O.inr(Math.round(t/2))+")")});
+  })();
+  $$("[data-ev]").forEach(function(b){b.addEventListener("click",function(){b.textContent="Spot saved ✓";b.disabled=true;O.confirm("Spot saved","See you there. We'll send a reminder on WhatsApp the day before.",b.dataset.ev)})});
+  $("#callB").addEventListener("click",function(){O.confirm("Call the café","On your real site, this button rings your phone directly.","Brew & Bloom · sample number")});
   update();
 })();
 </script>

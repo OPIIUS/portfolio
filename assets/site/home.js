@@ -39,7 +39,7 @@
       can.innerHTML = ""; g("can").split("|").forEach(function (t) { var li = document.createElement("li"); li.textContent = t; can.appendChild(li); });
       get.setAttribute("data-kindof", g("name")); get.setAttribute("aria-label", "Get one like this for " + g("of"));
       var u = g("url");
-      link.href = u || g("msg"); link.textContent = u ? (g("kind") === "Live client" ? "Visit the site" : "Open the sample") : "Ask about it";
+      link.href = u || g("msg"); link.textContent = u ? (g("kind").indexOf("Live client") === 0 ? "Visit the site" : "Open the sample") : "Ask about it";
       link.setAttribute("data-demo", g("dm"));
       if (u) link.removeAttribute("data-wa"); else link.setAttribute("data-wa", g("dm"));
       ph.forEach(function (q, k) { q.tabIndex = k === i ? 0 : -1; q.setAttribute("aria-current", k === i ? "true" : "false"); });

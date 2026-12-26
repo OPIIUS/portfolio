@@ -64,3 +64,16 @@
   O.ref = function (p) { return p + "-" + Math.random().toString(36).slice(2, 7).toUpperCase(); };
   O.inr = function (n) { return "₹" + Number(n).toLocaleString("en-IN"); };
 })();
+
+/* gallery lightbox: any .x-gal figure opens big */
+(function () {
+  document.addEventListener("click", function (e) {
+    var f = e.target.closest && e.target.closest(".x-gal figure"); if (!f) return;
+    var im = f.querySelector("img"), cap = f.querySelector("figcaption");
+    var lb = document.createElement("div"); lb.className = "x-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+    lb.innerHTML = '<div><img alt=""><p></p></div>'; lb.querySelector("img").src = im.currentSrc || im.src; lb.querySelector("img").alt = im.alt;
+    lb.querySelector("p").textContent = cap ? cap.textContent : "";
+    var close = function () { lb.remove(); removeEventListener("keydown", esc); }, esc = function (k) { if (k.key === "Escape") close(); };
+    lb.addEventListener("click", close); addEventListener("keydown", esc); document.body.appendChild(lb);
+  });
+})();
